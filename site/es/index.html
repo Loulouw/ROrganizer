@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROrganizer — Organizer multicuenta Dofus 3 y Retro, Windows y Mac</title>
-<meta name="description" content="Organizer multicuenta gratuito y open source para Dofus 3 (Unity) y Dofus Retro. Cambia entre tus cuentas con una sola tecla o botón del ratón. Sin conexión, sin telemetría, Windows 10/11 y macOS 11+.">
+<meta name="description" content="Organizer multicuenta gratuito y open source para Dofus 3 (Unity) y Dofus Retro. Cambia entre tus cuentas con una sola tecla o botón del ratón. Sin conexión por defecto, sin telemetría, Windows 10/11 y macOS 11+.">
 
 <link rel="canonical" href="https://rorganizer.loulouw-labs.fr/es/">
 <link rel="alternate" hreflang="fr" href="https://rorganizer.loulouw-labs.fr/fr/">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://rorganizer.loulouw-labs.fr/es/">
 <meta property="og:title" content="ROrganizer — Organizer multicuenta gratuito, Dofus 3 y Retro, Windows y Mac">
-<meta property="og:description" content="Cambia entre tus cuentas de Dofus con una sola pulsación. Gratuito, open source, sin conexión.">
+<meta property="og:description" content="Cambia entre tus cuentas de Dofus con una sola pulsación. Gratuito, open source, sin conexión por defecto.">
 <meta property="og:image" content="https://rorganizer.loulouw-labs.fr/assets/img/og-es.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -40,7 +40,7 @@
   "@type": "SoftwareApplication",
   "name": "ROrganizer",
   "url": "https://rorganizer.loulouw-labs.fr/es/",
-  "description": "Organizer multicuenta gratuito y open source para Dofus 3 (Unity) y Dofus Retro. Cambia entre tus cuentas con una sola tecla o botón del ratón. Sin conexión, sin telemetría, Windows 10/11 y macOS 11+.",
+  "description": "Organizer multicuenta gratuito y open source para Dofus 3 (Unity) y Dofus Retro. Cambia entre tus cuentas con una sola tecla o botón del ratón. Sin conexión por defecto, sin telemetría, Windows 10/11 y macOS 11+.",
   "screenshot": "https://rorganizer.loulouw-labs.fr/assets/img/app-es.png",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11, macOS 11+",
@@ -91,7 +91,7 @@
     <div>
       <h1>Cambia entre tus cuentas de Dofus con una sola tecla.</h1>
       <p class="hero__tagline">Organizer multicuenta gratuito y open source, para Dofus 3 (Unity) y Dofus Retro.</p>
-      <p class="hero__body">¿Juegas con hasta ocho cuentas a la vez? Asigna una tecla a cada una y pasa de una a otra al instante. Sin interactuar con el juego, sin conexión a internet, sin complicaciones.</p>
+      <p class="hero__body">¿Juegas con hasta ocho cuentas a la vez? Asigna una tecla a cada una y pasa de una a otra al instante. Sin interactuar con el juego, sin conexión por defecto, sin complicaciones.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="https://github.com/Loulouw/ROrganizer/releases/latest">Descargar</a>
         <a class="btn btn--ghost" href="https://github.com/Loulouw/ROrganizer">Ver el código fuente</a>
@@ -152,11 +152,11 @@
   <div class="wrap band split">
     <div>
       <p class="eyebrow">Privacidad</p>
-      <h2>Sin conexión, y se puede comprobar.</h2>
+      <h2>Sin conexión por defecto, y se puede comprobar.</h2>
     </div>
     <div class="assert">
       <ul>
-        <li>La app <strong>nunca se conecta a ningún servidor</strong>.</li>
+        <li>La app <strong>nunca se conecta a ningún servidor</strong>, salvo si aceptas la búsqueda de actualizaciones: una sola petición a GitHub al iniciar, no se envía nada sobre ti, no se descarga nada. Se cambia en Ajustes → Acerca de.</li>
         <li><strong>No toca Dofus.</strong> No lo lee, no lo modifica, no le envía ningún comando de juego. Solo escucha tus atajos, pone en primer plano la ventana correcta y, si lo pides, la cierra.</li>
         <li><strong>No se registra ninguna pulsación de tecla.</strong> Los atajos se identifican al vuelo y se olvidan al instante.</li>
         <li>El único archivo que escribe en tu disco es <strong>su propia configuración</strong>: tus atajos, tu idioma, tu tema.</li>
@@ -273,7 +273,7 @@
       <div>
         <h3>Mi antivirus detecta un «troyano», ¿la app es peligrosa?</h3>
         <p>No, es un falso positivo. Para activar tus atajos incluso cuando Dofus está en primer plano, ROrganizer necesita escuchar el teclado y el ratón a nivel global de Windows y luego poner una ventana en primer plano. Un antivirus que juzga un programa por su forma, sin leer su código, no puede distinguir ese mecanismo del de un programa espía. El nombre que muestra — a menudo <em>Wacatac</em> — es una etiqueta genérica asignada automáticamente, no la identificación de un virus conocido.</p>
-        <p>Lo que puedes comprobar tú mismo: el código fuente es público, no se registra ninguna pulsación de teclado y la app no se conecta a ningún servidor — verificable en el Monitor de recursos de Windows. Cada falso positivo se notifica a Microsoft al publicar una versión, pero la corrección tarda unos días en propagarse. Mientras tanto, puedes añadir el archivo como exclusión en tu antivirus, después de comprobar su hash.</p>
+        <p>Lo que puedes comprobar tú mismo: el código fuente es público, no se registra ninguna pulsación de teclado y la app no se conecta a ningún servidor (salvo GitHub, si aceptaste la búsqueda de actualizaciones) — verificable en el Monitor de recursos de Windows. Cada falso positivo se notifica a Microsoft al publicar una versión, pero la corrección tarda unos días en propagarse. Mientras tanto, puedes añadir el archivo como exclusión en tu antivirus, después de comprobar su hash.</p>
       </div>
       <div>
         <h3>¿Cómo desinstalo la aplicación?</h3>

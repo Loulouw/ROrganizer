@@ -16,6 +16,7 @@ mod theme;
 mod tray;
 mod triggers;
 mod ui;
+mod update;
 
 use std::sync::Arc;
 

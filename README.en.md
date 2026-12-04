@@ -6,7 +6,7 @@
 
 **Manage your Dofus Unity and Retro accounts from the keyboard. Open-source. No telemetry.**
 
-*Playing up to 8 accounts in parallel? Switch between them with **a single keystroke or mouse click**. No interaction with Dofus, no network connection, no bloat.*
+*Playing up to 8 accounts in parallel? Switch between them with **a single keystroke or mouse click**. No interaction with Dofus, offline by default, no bloat.*
 
 Website: [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/en/)
 
@@ -16,7 +16,7 @@ Website: [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/en/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2B%20%C2%B7%20macOS%2011%2B-0078D6)](https://github.com/Loulouw/ROrganizer/releases)
 [![Rust](https://img.shields.io/badge/rust-stable-orange?logo=rust)](https://www.rust-lang.org/)
-[![100% offline](https://img.shields.io/badge/100%25-offline-2ea44f)](#-your-privacy)
+[![Offline by default](https://img.shields.io/badge/offline-by%20default-2ea44f)](#-your-privacy)
 
 <a href="README.md"><img src="resources/flags/fr.svg" height="16" alt="FR"> Français</a> &nbsp;·&nbsp; <img src="resources/flags/en.svg" height="16" alt="EN"> **English** &nbsp;·&nbsp; <a href="README.es.md"><img src="resources/flags/es.svg" height="16" alt="ES"> Español</a>
 
@@ -56,9 +56,11 @@ changes everything.
 
 ## ✅ Your privacy
 
-> **Offline · No data collected · Never touches the game**
+> **Offline by default · No data collected · Never touches the game**
 
-- The app **never connects to any server**.
+- The app **never connects to any server**, unless you accept the
+  update check: a single request to GitHub at startup, nothing about
+  you is sent, nothing is downloaded. Change it in Settings → About.
 - The app **doesn't touch Dofus** at all: it doesn't read it, modify
   it, or send any game command to it. It just listens for your
   shortcuts, brings the right window to the front and, if you ask,
@@ -196,7 +198,8 @@ is a generic label assigned automatically, not the identification of a
 known virus.
 
 What you can check yourself: the source code is public, **no keystroke
-is ever recorded** and the app **never connects to any server** — you
+is ever recorded** and the app **connects to no server** (except
+GitHub, if you accepted the update check) — you
 can confirm it in Windows Resource Monitor. Every false positive is
 reported to Microsoft when a release ships, but the fix takes a few
 days to propagate. Until then, you can add the `.exe` as an exclusion

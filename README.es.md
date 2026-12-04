@@ -6,7 +6,7 @@
 
 **Gestiona tus cuentas Dofus Unity y Retro desde el teclado. Open-source. Sin telemetría.**
 
-*¿Juegas con hasta 8 cuentas en paralelo? Cambia entre ellas **con una sola pulsación de tecla o ratón**. Sin interactuar con Dofus, sin conexión a internet, sin complicaciones.*
+*¿Juegas con hasta 8 cuentas en paralelo? Cambia entre ellas **con una sola pulsación de tecla o ratón**. Sin interactuar con Dofus, sin conexión por defecto, sin complicaciones.*
 
 Sitio web: [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/es/)
 
@@ -16,7 +16,7 @@ Sitio web: [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/es/)
 [![License](https://img.shields.io/badge/licencia-MIT%20OR%20Apache--2.0-blue)](#licencia)
 [![Platform](https://img.shields.io/badge/plataforma-Windows%2010%2B%20%C2%B7%20macOS%2011%2B-0078D6)](https://github.com/Loulouw/ROrganizer/releases)
 [![Rust](https://img.shields.io/badge/rust-stable-orange?logo=rust)](https://www.rust-lang.org/)
-[![100% offline](https://img.shields.io/badge/100%25-sin%20conexi%C3%B3n-2ea44f)](#-respeto-a-tu-privacidad)
+[![Sin conexión por defecto](https://img.shields.io/badge/sin%20conexi%C3%B3n-por%20defecto-2ea44f)](#-respeto-a-tu-privacidad)
 
 <a href="README.md"><img src="resources/flags/fr.svg" height="16" alt="FR"> Français</a> &nbsp;·&nbsp; <a href="README.en.md"><img src="resources/flags/en.svg" height="16" alt="EN"> English</a> &nbsp;·&nbsp; <img src="resources/flags/es.svg" height="16" alt="ES"> **Español**
 
@@ -58,9 +58,12 @@ ventanas Dofus, eso lo cambia todo.
 
 ## ✅ Respeto a tu privacidad
 
-> **Sin conexión · Sin recolección de datos · No toca el juego**
+> **Sin conexión por defecto · Sin recolección de datos · No toca el juego**
 
-- La app **nunca se conecta a ningún servidor**.
+- La app **nunca se conecta a ningún servidor**, salvo si aceptas la
+  búsqueda de actualizaciones: una sola petición a GitHub al iniciar,
+  no se envía nada sobre ti, no se descarga nada. Se cambia en
+  Ajustes → Acerca de.
 - La app **no toca Dofus** : no lo lee, no lo modifica, no le envía
   ningún comando de juego. Solo escucha tus atajos, trae la ventana
   correcta al frente y, si lo pides, la cierra.
@@ -205,7 +208,8 @@ asignada automáticamente, no la identificación de un virus conocido.
 
 Lo que puedes comprobar tú mismo: el código fuente es público, **no se
 registra ninguna pulsación de teclado** y la app **no se conecta a
-ningún servidor** — verificable en el Monitor de recursos de Windows.
+ningún servidor** (salvo GitHub, si aceptaste la búsqueda de
+actualizaciones) — verificable en el Monitor de recursos de Windows.
 Cada falso positivo se notifica a Microsoft al publicar una versión,
 pero la corrección tarda unos días en propagarse. Mientras tanto,
 puedes añadir el `.exe` como exclusión en tu antivirus, después de

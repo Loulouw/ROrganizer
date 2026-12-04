@@ -62,6 +62,11 @@ pub struct StoredConfig {
     /// `platform::overlay`.
     #[serde(default)]
     pub overlay_pos: Option<(i32, i32)>,
+    /// Startup check for a newer release (`crate::update`). `None` until
+    /// the user has been asked, once: missing in older JSONs, so existing
+    /// users are asked too. Never on without their yes.
+    #[serde(default)]
+    pub update_check: Option<bool>,
 }
 
 fn default_true() -> bool {
@@ -160,6 +165,7 @@ mod tests {
             overlay_visibility: overlay::Visibility::Always,
             overlay_head_size: 56.0,
             overlay_pos: Some((-900, 12)),
+            update_check: Some(true),
         }
     }
 
@@ -218,6 +224,7 @@ mod tests {
         assert_eq!(obj.remove("overlay_visibility"), Some(serde_json::json!("WithDofus")));
         assert_eq!(obj.remove("overlay_head_size"), Some(serde_json::json!(40.0)));
         assert_eq!(obj.remove("overlay_pos"), Some(serde_json::Value::Null));
+        assert_eq!(obj.remove("update_check"), Some(serde_json::Value::Null));
         let original: serde_json::Value = serde_json::from_str(CONFIG_1_4_0).unwrap();
         assert_eq!(saved, original);
     }
@@ -241,6 +248,7 @@ mod tests {
             "overlay_visibility",
             "overlay_head_size",
             "overlay_pos",
+            "update_check",
         ] {
             obj.remove(key);
         }
@@ -258,6 +266,7 @@ mod tests {
         assert_eq!(cfg.overlay_visibility, overlay::Visibility::WithDofus);
         assert_eq!(cfg.overlay_head_size, overlay::HEAD_DEFAULT);
         assert_eq!(cfg.overlay_pos, None);
+        assert_eq!(cfg.update_check, None, "never asked yet");
     }
 
     #[test]
@@ -284,6 +293,7 @@ mod tests {
         assert_eq!(loaded.overlay_visibility, cfg.overlay_visibility);
         assert_eq!(loaded.overlay_head_size, cfg.overlay_head_size);
         assert_eq!(loaded.overlay_pos, cfg.overlay_pos);
+        assert_eq!(loaded.update_check, cfg.update_check);
     }
 
     #[test]

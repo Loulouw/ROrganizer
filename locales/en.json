@@ -41,7 +41,9 @@
     "overlay": "Character overlay",
     "overlay_hint": "A small bar stays above Dofus and highlights the active character. Click a head to switch character, right-click for these options.",
     "close": "Close",
-    "esc_hint": "Esc to close"
+    "esc_hint": "Esc to close",
+    "update_check": "Check for updates at startup",
+    "update_check_hint": "ROrganizer asks GitHub whether a new version is out. Nothing about you or your accounts is sent."
   },
   "overlay": {
     "layout": "Layout",
@@ -94,5 +96,14 @@
   "permission": {
     "missing": "ROrganizer needs a macOS permission to detect Dofus windows and catch your shortcuts. Click “Open settings”, then enable ROrganizer in the list macOS opens.",
     "open_settings": "Open settings"
+  },
+  "update": {
+    "prompt_title": "Check for updates?",
+    "prompt_body": "ROrganizer can look for a new version each time it starts. It then contacts GitHub, and nothing else: nothing about you or your accounts is sent, and nothing is downloaded.\n\nYou can change your mind at any time in the settings, “About” tab.",
+    "prompt_no": "No thanks",
+    "prompt_yes": "Yes, check",
+    "available": "Version %{version} available",
+    "download": "Download",
+    "dismiss": "Hide until next launch"
   }
 }

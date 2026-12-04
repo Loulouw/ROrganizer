@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
-use std::sync::mpsc::{channel, Receiver, Sender};
+use std::sync::mpsc::{channel, Receiver, Sender, TryRecvError};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -18,6 +18,7 @@ use crate::theme::{self, Theme};
 use crate::tray::{self, TrayController, TrayEvent};
 use crate::triggers::{BindingTarget, Modifier, SlotKey, Trigger};
 use crate::ui;
+use crate::update::{self, Version};
 
 const SAVE_DEBOUNCE: Duration = Duration::from_millis(500);
 
@@ -209,6 +210,20 @@ pub struct App {
     /// Full-size class heads, decoded on first use (`decode_overlay_icon`).
     /// egui renderer only: a native one draws `assets::CLASS_PNGS` itself.
     overlay_icons: HashMap<&'static str, egui::TextureHandle>,
+    /// Startup check for a newer release, never on without the user's yes.
+    update_check: bool,
+    /// The one-time question about `update_check` is on screen: the config
+    /// had no answer yet.
+    update_prompt: bool,
+    /// Answer of the check running in the background.
+    update_rx: Option<Receiver<Option<Version>>>,
+    /// A check was started this launch: one per launch, whatever the
+    /// option does meanwhile.
+    update_started: bool,
+    /// Newer release the check found, shown while the option is on.
+    update_found: Option<Version>,
+    /// Banner closed by the user, until the next launch.
+    update_dismissed: bool,
 }
 
 /// What an overlay slot is built from: account, window, class, shortcut.
@@ -273,6 +288,8 @@ impl App {
             c.overlay_head_size.clamp(overlay::HEAD_MIN, overlay::HEAD_MAX)
         });
         let overlay_pos = stored.as_ref().and_then(|c| c.overlay_pos);
+        let update_prompt = stored.as_ref().is_none_or(|c| c.update_check.is_none());
+        let update_check = stored.as_ref().and_then(|c| c.update_check).unwrap_or(false);
         if always_on_top {
             cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::WindowLevel(
                 egui::WindowLevel::AlwaysOnTop,
@@ -343,7 +360,9 @@ impl App {
             last_synced_state: SyncSnapshot::default(),
             last_synced_height: 0.0,
             config_path,
-            last_dirty_at: None,
+            // Asked once: the question counts as answered "no" from the
+            // moment it shows, even if the user quits without a click.
+            last_dirty_at: update_prompt.then(Instant::now),
             is_active: false,
             last_status_count: usize::MAX, // forces an initial set_status push
             hooks,
@@ -374,6 +393,12 @@ impl App {
             overlay_shown: false,
             overlay_slots_from: Default::default(),
             overlay_icons: HashMap::new(),
+            update_check,
+            update_prompt,
+            update_rx: None,
+            update_started: false,
+            update_found: None,
+            update_dismissed: false,
         }
     }
 
@@ -514,6 +539,58 @@ impl App {
             };
             ctx.send_viewport_cmd(egui::ViewportCommand::WindowLevel(level));
             self.mark_dirty();
+        }
+    }
+
+    pub fn update_prompt_open(&self) -> bool {
+        self.update_prompt
+    }
+
+    pub fn answer_update_prompt(&mut self, ctx: &egui::Context, check: bool) {
+        self.update_prompt = false;
+        self.set_update_check(ctx, check);
+    }
+
+    pub fn update_check(&self) -> bool {
+        self.update_check
+    }
+
+    /// Turned on, the check runs at once (`poll_update_check`) unless one
+    /// already ran this launch. Turned off, the banner goes; a check still
+    /// running finishes, its answer kept for a change of mind.
+    pub fn set_update_check(&mut self, ctx: &egui::Context, on: bool) {
+        self.update_check = on;
+        self.mark_dirty();
+        ctx.request_repaint();
+    }
+
+    /// Newer release to announce: found, option on, banner not closed.
+    pub fn update_available(&self) -> Option<Version> {
+        self.update_found
+            .filter(|_| self.update_check && !self.update_dismissed)
+    }
+
+    /// Hides the banner until the next launch.
+    pub fn dismiss_update(&mut self) {
+        self.update_dismissed = true;
+    }
+
+    /// Starts the launch's check once allowed, then collects its answer.
+    /// From `logic`: the worker's repaint wakes it even while the window is
+    /// hidden.
+    fn poll_update_check(&mut self, ctx: &egui::Context) {
+        if self.update_check && !self.update_started {
+            self.update_started = true;
+            self.update_rx = Some(update::spawn_check(ctx.clone()));
+        }
+        let Some(rx) = &self.update_rx else { return };
+        match rx.try_recv() {
+            Ok(found) => {
+                self.update_found = found;
+                self.update_rx = None;
+            }
+            Err(TryRecvError::Disconnected) => self.update_rx = None,
+            Err(TryRecvError::Empty) => {}
         }
     }
 
@@ -1060,6 +1137,7 @@ impl App {
             overlay_visibility: self.overlay_visibility,
             overlay_head_size: self.overlay_head,
             overlay_pos: self.overlay_pos,
+            update_check: Some(self.update_check),
         };
         let _ = config::save_atomic(path, &cfg);
     }
@@ -1156,6 +1234,11 @@ impl App {
         } else {
             ui::main_view::permission_banner_height(ctx, self.theme)
         };
+        let update_h = if self.update_available().is_some() {
+            ui::update::banner_height(ctx)
+        } else {
+            0.0
+        };
         let desired_content = TITLE_BAR
             + PANEL_PAD
             + SUMMARY
@@ -1163,6 +1246,7 @@ impl App {
             + list_h
             + banner_h
             + permission_h
+            + update_h
             + CYCLE_HEAD
             + CYCLE_BLOCK
             + toggle_h
@@ -1173,6 +1257,9 @@ impl App {
         let mut desired = desired_content;
         if self.show_settings {
             desired = desired.max(ui::settings::CARD_HEIGHT + 20.0);
+        }
+        if self.update_prompt {
+            desired = desired.max(ui::update::prompt_card_height(ctx) + 20.0);
         }
         let desired = desired.clamp(280.0, 600.0);
 
@@ -1193,6 +1280,7 @@ impl eframe::App for App {
         self.update_tray_status(false);
         self.update_overlay(ctx);
         self.flush_if_due(ctx);
+        self.poll_update_check(ctx);
     }
 
     /// Shared by every viewport: the overlay ones are transparent windows
@@ -1244,6 +1332,7 @@ impl eframe::App for App {
         ui::main_view::draw(ui, self);
         ui::capture::draw(ctx, self);
         ui::settings::draw(ctx, self);
+        ui::update::draw_prompt(ctx, self);
 
         if self.overlay_wanted() && platform::OVERLAY_IS_EGUI {
             ui::overlay::register(ctx, &self.overlay);

@@ -9,6 +9,7 @@ mod hooks;
 mod keys;
 mod locale;
 mod main_window;
+mod net;
 mod permission;
 pub mod overlay;
 pub mod placement;
@@ -28,6 +29,7 @@ pub use main_window::{
     close_main_window, main_window_hidden_to_tray, main_window_restored, minimize_main_window,
     register_main_window, show_main_window,
 };
+pub use net::https_get;
 pub use permission::{input_permission_granted, request_input_permission};
 pub use shell::open_folder;
 pub use watcher::{is_dofus_window, spawn_watcher};

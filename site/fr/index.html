@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROrganizer — Organizer multicompte Dofus 3 et Rétro, Windows et Mac</title>
-<meta name="description" content="Organizer multicompte gratuit et open source pour Dofus 3 (Unity) et Dofus Rétro. Bascule entre tes comptes d'un raccourci clavier ou souris. Hors-ligne, sans télémétrie, Windows 10/11 et macOS 11+.">
+<meta name="description" content="Organizer multicompte gratuit et open source pour Dofus 3 (Unity) et Dofus Rétro. Bascule entre tes comptes d'un raccourci clavier ou souris. Hors-ligne par défaut, sans télémétrie, Windows 10/11 et macOS 11+.">
 
 <link rel="canonical" href="https://rorganizer.loulouw-labs.fr/fr/">
 <link rel="alternate" hreflang="fr" href="https://rorganizer.loulouw-labs.fr/fr/">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:url" content="https://rorganizer.loulouw-labs.fr/fr/">
 <meta property="og:title" content="ROrganizer — Organizer multicompte gratuit, Dofus 3 et Rétro, Windows et Mac">
-<meta property="og:description" content="Bascule entre tes comptes Dofus d'un seul appui clavier ou souris. Gratuit, open source, hors-ligne.">
+<meta property="og:description" content="Bascule entre tes comptes Dofus d'un seul appui clavier ou souris. Gratuit, open source, hors-ligne par défaut.">
 <meta property="og:image" content="https://rorganizer.loulouw-labs.fr/assets/img/og-fr.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -40,7 +40,7 @@
   "@type": "SoftwareApplication",
   "name": "ROrganizer",
   "url": "https://rorganizer.loulouw-labs.fr/fr/",
-  "description": "Organizer multicompte gratuit et open source pour Dofus 3 (Unity) et Dofus Rétro. Bascule entre tes comptes d'un raccourci clavier ou souris. Hors-ligne, sans télémétrie, Windows 10/11 et macOS 11+.",
+  "description": "Organizer multicompte gratuit et open source pour Dofus 3 (Unity) et Dofus Rétro. Bascule entre tes comptes d'un raccourci clavier ou souris. Hors-ligne par défaut, sans télémétrie, Windows 10/11 et macOS 11+.",
   "screenshot": "https://rorganizer.loulouw-labs.fr/assets/img/app-fr.png",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11, macOS 11+",
@@ -91,7 +91,7 @@
     <div>
       <h1>Bascule entre tes comptes Dofus d'un seul appui.</h1>
       <p class="hero__tagline">Organizer multicompte gratuit et open source, pour Dofus 3 (Unity) et Dofus Rétro.</p>
-      <p class="hero__body">Tu joues jusqu'à huit comptes en parallèle ? Attribue une touche à chacun et passe de l'un à l'autre instantanément. Sans interagir avec le jeu, sans connexion réseau, sans usine à gaz.</p>
+      <p class="hero__body">Tu joues jusqu'à huit comptes en parallèle ? Attribue une touche à chacun et passe de l'un à l'autre instantanément. Sans interagir avec le jeu, hors-ligne par défaut, sans usine à gaz.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="https://github.com/Loulouw/ROrganizer/releases/latest">Télécharger</a>
         <a class="btn btn--ghost" href="https://github.com/Loulouw/ROrganizer">Voir le code source</a>
@@ -152,11 +152,11 @@
   <div class="wrap band split">
     <div>
       <p class="eyebrow">Vie privée</p>
-      <h2>Hors-ligne, et ça se vérifie.</h2>
+      <h2>Hors-ligne par défaut, et ça se vérifie.</h2>
     </div>
     <div class="assert">
       <ul>
-        <li>L'application <strong>ne se connecte à aucun serveur</strong>, jamais.</li>
+        <li>L'application <strong>ne se connecte à aucun serveur</strong>, sauf si tu acceptes la vérification des mises à jour : une seule requête à GitHub au démarrage, rien sur toi n'est envoyé, rien n'est téléchargé. Modifiable dans Réglages → À propos.</li>
         <li><strong>Elle ne touche pas à Dofus.</strong> Elle ne le lit pas, ne le modifie pas, ne lui envoie aucune commande de jeu. Elle écoute tes raccourcis, met la bonne fenêtre devant et, si tu le demandes, la ferme.</li>
         <li><strong>Aucune frappe n'est enregistrée.</strong> Les raccourcis sont reconnus à la volée puis oubliés.</li>
         <li>Le seul fichier écrit sur ton disque est <strong>sa propre configuration</strong> : tes raccourcis, ta langue, ton thème.</li>
@@ -273,7 +273,7 @@
       <div>
         <h3>Mon antivirus détecte un « trojan », l'application est-elle dangereuse ?</h3>
         <p>Non, c'est un faux positif. Pour déclencher tes raccourcis même quand Dofus est au premier plan, ROrganizer doit écouter le clavier et la souris au niveau global de Windows, puis faire passer une fenêtre devant. Un antivirus qui juge un programme sur sa forme, sans lire son code, ne peut pas distinguer ce mécanisme de celui d'un logiciel espion. Le nom affiché — souvent <em>Wacatac</em> — est une étiquette générique attribuée automatiquement, pas l'identification d'un virus connu.</p>
-        <p>Ce que tu peux vérifier toi-même : le code est public, aucune frappe n'est enregistrée, et l'application ne se connecte à aucun serveur — constatable dans le Moniteur de ressources de Windows. Chaque faux positif est signalé à Microsoft à la publication d'une version, mais la correction met quelques jours à se propager. En attendant, tu peux ajouter le fichier en exclusion dans ton antivirus, après avoir vérifié son empreinte.</p>
+        <p>Ce que tu peux vérifier toi-même : le code est public, aucune frappe n'est enregistrée, et l'application ne se connecte à aucun serveur (hormis GitHub, si tu as accepté la vérification des mises à jour) — constatable dans le Moniteur de ressources de Windows. Chaque faux positif est signalé à Microsoft à la publication d'une version, mais la correction met quelques jours à se propager. En attendant, tu peux ajouter le fichier en exclusion dans ton antivirus, après avoir vérifié son empreinte.</p>
       </div>
       <div>
         <h3>Comment je désinstalle l'application ?</h3>

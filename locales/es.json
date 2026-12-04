@@ -41,7 +41,9 @@
     "overlay": "Overlay de personajes",
     "overlay_hint": "Una pequeña barra se mantiene encima de Dofus y resalta el personaje activo. Haz clic en una cabeza para cambiar de personaje, clic derecho para estas opciones.",
     "close": "Cerrar",
-    "esc_hint": "Esc para cerrar"
+    "esc_hint": "Esc para cerrar",
+    "update_check": "Buscar actualizaciones al iniciar",
+    "update_check_hint": "ROrganizer pregunta a GitHub si hay una nueva versión. No se envía ninguna información sobre ti ni sobre tus cuentas."
   },
   "overlay": {
     "layout": "Disposición",
@@ -94,5 +96,14 @@
   "permission": {
     "missing": "ROrganizer necesita un permiso de macOS para detectar las ventanas de Dofus y captar tus atajos. Haz clic en «Abrir ajustes» y activa ROrganizer en la lista que abre macOS.",
     "open_settings": "Abrir ajustes"
+  },
+  "update": {
+    "prompt_title": "¿Buscar actualizaciones?",
+    "prompt_body": "ROrganizer puede comprobar en cada inicio si hay una nueva versión. Para ello contacta con GitHub, y con nada más: no se envía ninguna información sobre ti ni sobre tus cuentas, y no se descarga nada.\n\nPuedes cambiar de opinión en cualquier momento en los ajustes, pestaña «Acerca de».",
+    "prompt_no": "No, gracias",
+    "prompt_yes": "Sí, buscar",
+    "available": "Versión %{version} disponible",
+    "download": "Descargar",
+    "dismiss": "Ocultar hasta el próximo inicio"
   }
 }

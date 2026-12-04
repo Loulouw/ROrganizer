@@ -44,6 +44,8 @@ struct Clicks {
     bug: bool,
     website: bool,
     config_dir: bool,
+    /// The update check's box was ticked or unticked.
+    update_check: Option<bool>,
 }
 
 pub fn draw(ctx: &egui::Context, app: &mut App) {
@@ -145,6 +147,9 @@ pub fn draw(ctx: &egui::Context, app: &mut App) {
         && let Some(dir) = app.config_dir()
     {
         platform::open_folder(dir);
+    }
+    if let Some(on) = clicks.update_check {
+        app.set_update_check(ctx, on);
     }
     if clicks.close {
         app.close_settings();
@@ -447,6 +452,17 @@ fn draw_about(ui: &mut egui::Ui, theme: Theme, app: &App, clicks: &mut Clicks) {
     ui.add_space(8.0);
     clicks.config_dir =
         action_row(ui, theme, &t!("about.open_config_dir"), FOLDER_GLYPH).clicked();
+    ui.add_space(12.0);
+    let mut update_check = app.update_check();
+    if option_row(
+        ui,
+        theme,
+        &mut update_check,
+        &t!("settings.update_check"),
+        &t!("settings.update_check_hint"),
+    ) {
+        clicks.update_check = Some(update_check);
+    }
     ui.add_space(12.0);
     ui.vertical_centered(|ui| {
         ui.label(

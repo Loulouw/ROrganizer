@@ -6,7 +6,7 @@
 
 **Gère tes comptes Dofus Unity et Rétro au clavier. Open-source. Sans télémétrie.**
 
-*Tu joues jusqu'à 8 comptes en parallèle ? Bascule de l'un à l'autre **d'un seul appui clavier ou souris**. Sans interagir avec Dofus, sans connexion réseau, sans usine à gaz.*
+*Tu joues jusqu'à 8 comptes en parallèle ? Bascule de l'un à l'autre **d'un seul appui clavier ou souris**. Sans interagir avec Dofus, hors-ligne par défaut, sans usine à gaz.*
 
 Site : [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/fr/)
 
@@ -16,7 +16,7 @@ Site : [rorganizer.loulouw-labs.fr](https://rorganizer.loulouw-labs.fr/fr/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licence)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2B%20%C2%B7%20macOS%2011%2B-0078D6)](https://github.com/Loulouw/ROrganizer/releases)
 [![Rust](https://img.shields.io/badge/rust-stable-orange?logo=rust)](https://www.rust-lang.org/)
-[![100% hors-ligne](https://img.shields.io/badge/100%25-hors--ligne-2ea44f)](#-respect-de-ta-vie-privée)
+[![Hors-ligne par défaut](https://img.shields.io/badge/hors--ligne-par%20d%C3%A9faut-2ea44f)](#-respect-de-ta-vie-privée)
 
 <img src="resources/flags/fr.svg" height="16" alt="FR"> **Français** &nbsp;·&nbsp; <a href="README.en.md"><img src="resources/flags/en.svg" height="16" alt="EN"> English</a> &nbsp;·&nbsp; <a href="README.es.md"><img src="resources/flags/es.svg" height="16" alt="ES"> Español</a>
 
@@ -59,9 +59,12 @@ tout.
 
 ## ✅ Respect de ta vie privée
 
-> **Hors-ligne · Aucune donnée collectée · Ne touche pas au jeu**
+> **Hors-ligne par défaut · Aucune donnée collectée · Ne touche pas au jeu**
 
-- L'app **ne se connecte à aucun serveur**, jamais.
+- L'app **ne se connecte à aucun serveur**, sauf si tu acceptes la
+  vérification des mises à jour : une seule requête à GitHub au
+  démarrage, rien sur toi n'est envoyé, rien n'est téléchargé.
+  Modifiable dans Réglages → À propos.
 - L'app **ne touche pas à Dofus** : elle ne le lit pas, ne le modifie
   pas, ne lui envoie aucune commande de jeu. Elle se contente d'écouter
   tes raccourcis, de mettre la bonne fenêtre devant et, si tu le
@@ -207,7 +210,8 @@ attribuée automatiquement, pas l'identification d'un virus connu.
 
 Ce que tu peux vérifier toi-même : le code source est public,
 **aucune frappe clavier n'est enregistrée** et l'app **ne se connecte
-à aucun serveur** — constatable dans le Moniteur de ressources
+à aucun serveur** (hormis GitHub, si tu as accepté la vérification des
+mises à jour) — constatable dans le Moniteur de ressources
 Windows. Chaque faux positif est signalé à Microsoft à la publication
 d'une release, mais la correction met quelques jours à se propager. En
 attendant, tu peux ajouter l'`.exe` en exclusion dans ton antivirus,

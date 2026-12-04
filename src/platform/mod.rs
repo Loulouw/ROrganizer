@@ -68,6 +68,14 @@
 //!   then `single_instance::spawn_waiter(SingleInstanceGuard, impl Fn() +
 //!   Send + 'static)` calls back each time another launch asks to be shown.
 //! - `detect_system_lang() -> Lang`, `open_folder(&Path)`.
+//! - Network: `https_get(&str, &str, usize) -> Option<Vec<u8>>` fetches
+//!   `https://<host><path>`, blocking, from a worker thread, and returns
+//!   the body of a 200 answer of at most that many bytes. None on any
+//!   failure (no network, proxy, TLS, status, a timeout of a few tens of
+//!   seconds). It writes nothing to disk (no HTTP cache, no cookie) and
+//!   sends nothing identifying: `User-Agent: ROrganizer`, the headers the
+//!   OS stack always adds, no cookie, no credential. Its only caller is
+//!   the opt-in update check (`crate::update`).
 //! - Character overlay: `HAS_OVERLAY: bool`; the option and the overlay
 //!   exist only when true, but `overlay::*` must exist either way.
 //!   `OVERLAY_IS_EGUI: bool` picks who draws it; either way the model, the

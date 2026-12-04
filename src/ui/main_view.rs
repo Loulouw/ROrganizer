@@ -39,6 +39,7 @@ pub fn draw(ui: &mut egui::Ui, app: &mut App) {
             if !app.input_permission() && draw_permission_banner(ui, theme) {
                 app.request_input_permission(ui.ctx());
             }
+            super::update::draw_banner(ui, app);
             draw_summary(
                 ui,
                 theme,

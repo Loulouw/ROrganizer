@@ -127,9 +127,10 @@ apparaissent, tu n'exécutes pas ROrganizer :
 - demander une élévation en administrateur au lancement ;
 - demander sur Mac une autre autorisation que l'**Accessibilité**
   (enregistrement de l'écran, accès complet au disque…) ;
-- établir de lui-même une connexion réseau (les liens de la fenêtre
-  « À propos » ouvrent ton navigateur, sur ton clic — c'est le seul cas
-  où quelque chose s'ouvre vers l'extérieur) ;
+- établir une connexion réseau que tu n'as pas acceptée, ou vers autre
+  chose que `api.github.com` (la vérification des mises à jour, si tu
+  l'as acceptée, y fait une seule requête au démarrage ; les liens de la
+  fenêtre « À propos » ouvrent ton navigateur, sur ton clic) ;
 - écrire ailleurs que dans `%APPDATA%\rorganizer\` (Windows) ou
   `~/Library/Application Support/rorganizer/` (Mac) ;
 - installer un service, une tâche planifiée, une clé de registre ou un
@@ -258,9 +259,10 @@ If you observe any of these, you are not running ROrganizer: disabling
 antivirus or adding a Windows Defender exclusion; requesting
 administrator elevation at startup; asking on a Mac for any permission
 other than **Accessibility** (screen recording, full disk access…);
-opening a network connection of its own accord (the
-links in the About window open your browser, on your click — that is
-the only outbound action); writing outside `%APPDATA%\rorganizer\`
+opening a network connection you did not accept, or to anything other
+than `api.github.com` (the update check, if you accepted it, makes a
+single request there at startup; the links in the About window open
+your browser, on your click); writing outside `%APPDATA%\rorganizer\`
 (Windows) or `~/Library/Application Support/rorganizer/` (Mac);
 installing a service, a scheduled task, a registry key or a login item.
 

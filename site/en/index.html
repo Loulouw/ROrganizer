@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROrganizer — Dofus 3 &amp; Retro multi-account organizer, Windows &amp; Mac</title>
-<meta name="description" content="Free and open-source multi-account organizer for Dofus 3 (Unity) and Dofus Retro. Switch between your accounts with a single key or mouse button. Offline, no telemetry, Windows 10/11 and macOS 11+.">
+<meta name="description" content="Free and open-source multi-account organizer for Dofus 3 (Unity) and Dofus Retro. Switch between your accounts with a single key or mouse button. Offline by default, no telemetry, Windows 10/11 and macOS 11+.">
 
 <link rel="canonical" href="https://rorganizer.loulouw-labs.fr/en/">
 <link rel="alternate" hreflang="fr" href="https://rorganizer.loulouw-labs.fr/fr/">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:url" content="https://rorganizer.loulouw-labs.fr/en/">
 <meta property="og:title" content="ROrganizer — Free multi-account organizer for Dofus 3 and Retro, Windows and Mac">
-<meta property="og:description" content="Switch between your Dofus accounts with a single keystroke. Free, open source, offline.">
+<meta property="og:description" content="Switch between your Dofus accounts with a single keystroke. Free, open source, offline by default.">
 <meta property="og:image" content="https://rorganizer.loulouw-labs.fr/assets/img/og-en.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -40,7 +40,7 @@
   "@type": "SoftwareApplication",
   "name": "ROrganizer",
   "url": "https://rorganizer.loulouw-labs.fr/en/",
-  "description": "Free and open-source multi-account organizer for Dofus 3 (Unity) and Dofus Retro. Switch between your accounts with a single key or mouse button. Offline, no telemetry, Windows 10/11 and macOS 11+.",
+  "description": "Free and open-source multi-account organizer for Dofus 3 (Unity) and Dofus Retro. Switch between your accounts with a single key or mouse button. Offline by default, no telemetry, Windows 10/11 and macOS 11+.",
   "screenshot": "https://rorganizer.loulouw-labs.fr/assets/img/app-en.png",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11, macOS 11+",
@@ -102,7 +102,7 @@
     <div>
       <h1>Switch between your Dofus accounts with one key.</h1>
       <p class="hero__tagline">A free, open-source multi-account organizer for Dofus 3 (Unity) and Dofus Retro.</p>
-      <p class="hero__body">Playing up to eight accounts at once? Give each one a key and move between them instantly. Without touching the game, without a network connection, without the bloat.</p>
+      <p class="hero__body">Playing up to eight accounts at once? Give each one a key and move between them instantly. Without touching the game, offline by default, without the bloat.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="https://github.com/Loulouw/ROrganizer/releases/latest">Download</a>
         <a class="btn btn--ghost" href="https://github.com/Loulouw/ROrganizer">View the source code</a>
@@ -163,11 +163,11 @@
   <div class="wrap band split">
     <div>
       <p class="eyebrow">Privacy</p>
-      <h2>Offline, and you can check it.</h2>
+      <h2>Offline by default, and you can check it.</h2>
     </div>
     <div class="assert">
       <ul>
-        <li>The app <strong>never connects to any server</strong>.</li>
+        <li>The app <strong>never connects to any server</strong>, unless you accept the update check: a single request to GitHub at startup, nothing about you is sent, nothing is downloaded. Change it in Settings → About.</li>
         <li><strong>It does not touch Dofus.</strong> It does not read the game, modify it, or send it any game command. It listens for your shortcuts, brings the right window forward and, if you ask, closes it.</li>
         <li><strong>No keystroke is ever recorded.</strong> Shortcuts are recognised on the fly, then forgotten.</li>
         <li>The only file written to your disk is <strong>its own configuration</strong>: your shortcuts, your language, your theme.</li>
@@ -284,7 +284,7 @@
       <div>
         <h3>My antivirus flags a “trojan” — is the app dangerous?</h3>
         <p>No, it is a false positive. To trigger your shortcuts even when Dofus is in the foreground, ROrganizer has to listen to the keyboard and mouse system-wide, then bring a window forward. An antivirus that judges a program by what it looks like, without reading its code, cannot tell that mechanism apart from spyware. The name it shows — often <em>Wacatac</em> — is a generic label assigned automatically, not the identification of a known virus.</p>
-        <p>What you can check yourself: the source is public, no keystroke is recorded, and the app connects to no server — observable in the Windows Resource Monitor. Every false positive is reported to Microsoft when a release ships, but the correction takes a few days to propagate. In the meantime you can add the file as an exclusion in your antivirus, after checking its checksum.</p>
+        <p>What you can check yourself: the source is public, no keystroke is recorded, and the app connects to no server (except GitHub, if you accepted the update check) — observable in the Windows Resource Monitor. Every false positive is reported to Microsoft when a release ships, but the correction takes a few days to propagate. In the meantime you can add the file as an exclusion in your antivirus, after checking its checksum.</p>
       </div>
       <div>
         <h3>How do I uninstall it?</h3>

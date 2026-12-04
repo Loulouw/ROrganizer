@@ -14,8 +14,14 @@ because Pages publishes the whole `site/` directory.
 ## Hard rules
 
 - `cargo test` green, `cargo build` with zero warnings.
-- No network: zero outbound sockets. No HTTP client or async runtime in
-  the shipped builds: `cargo tree --target <target> -i <crate>` prints
+- No network but the opt-in update check (`crate::update`): one HTTPS GET
+  to `api.github.com` per launch, only after the user said yes to the
+  one-time question (default no), through the OS stack (WinHTTP,
+  `NSURLSession` on an ephemeral session: no disk cache). Nothing else
+  opens a socket, nothing is ever downloaded or installed, and the public
+  promises (README, SECURITY, site) describe exactly this exception. No
+  HTTP client crate or async runtime in the shipped builds:
+  `cargo tree --target <target> -i <crate>` prints
   nothing for `reqwest`, `hyper`, `tokio`, for `x86_64-pc-windows-msvc`,
   `aarch64-apple-darwin` and `x86_64-apple-darwin`. `Cargo.lock` is not the
   test: it also resolves wasm-only deps, and winit's `wasm-bindgen-futures`
