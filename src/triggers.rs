@@ -37,6 +37,39 @@ pub enum WheelDir {
     Down,
 }
 
+/// Held with an account's shortcut, closes that client instead of bringing
+/// it forward. `platform::CLOSE_MODIFIERS` lists the ones offered.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Modifier {
+    #[default]
+    Ctrl,
+    Shift,
+    /// Option on macOS.
+    Alt,
+    /// Command, macOS only.
+    Cmd,
+}
+
+/// Modifier keys held when a trigger fires.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Modifiers {
+    pub ctrl: bool,
+    pub shift: bool,
+    pub alt: bool,
+    pub cmd: bool,
+}
+
+impl Modifiers {
+    pub fn contains(self, m: Modifier) -> bool {
+        match m {
+            Modifier::Ctrl => self.ctrl,
+            Modifier::Shift => self.shift,
+            Modifier::Alt => self.alt,
+            Modifier::Cmd => self.cmd,
+        }
+    }
+}
+
 impl Trigger {
     /// Key press seen by egui, coded as the platform hook will report it.
     pub fn from_key_event(key: egui::Key, physical_key: Option<egui::Key>) -> Option<Self> {

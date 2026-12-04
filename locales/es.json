@@ -29,6 +29,9 @@
     "tab_about": "Acerca de",
     "dofus_only": "Atajos solo en Dofus",
     "dofus_only_hint": "En otras aplicaciones, la tecla o el botón funciona con normalidad.",
+    "close_shortcut": "Cerrar un personaje con un atajo",
+    "close_shortcut_hint": "Mantén la tecla elegida con el atajo de un personaje para cerrar su cliente. Repite en 5 s para forzar un cliente bloqueado.",
+    "close_modifier": "Tecla",
     "minimize_to_taskbar": "Minimizar a la barra de tareas",
     "minimize_to_taskbar_hint": "«–» y «Activar» minimizan la ventana a la barra de tareas en lugar de la bandeja del sistema.",
     "minimize_to_dock": "Minimizar al Dock",
@@ -51,7 +54,8 @@
     "with_dofus": "Con Dofus",
     "always": "Siempre",
     "open_main": "Abrir ROrganizer",
-    "disable": "Desactivar el overlay"
+    "disable": "Desactivar el overlay",
+    "close": "Cerrar %{name}"
   },
   "about": {
     "credit": "Desarrollado por Loulouw con la ayuda de Claude",
@@ -81,6 +85,12 @@
     "section": "Ciclo",
     "next": "Siguiente",
     "prev": "Anterior"
+  },
+  "modifier": {
+    "ctrl": "Ctrl",
+    "shift": "Mayús",
+    "option": "Opción",
+    "cmd": "Cmd"
   },
   "permission": {
     "missing": "ROrganizer necesita un permiso de macOS para detectar las ventanas de Dofus y captar tus atajos. Haz clic en «Abrir ajustes» y activa ROrganizer en la lista que abre macOS.",

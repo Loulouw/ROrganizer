@@ -3,7 +3,7 @@
 //!
 //! Like the Windows LL hooks, the callback is on the input path of the
 //! whole session: it only reads atomics and the binding table, and hands
-//! the actual focus to the focus worker.
+//! the actual focus and close to worker threads.
 
 use std::ffi::c_void;
 use std::ptr::{self, NonNull};
@@ -13,15 +13,14 @@ use std::time::{Duration, Instant};
 
 use objc2_core_foundation::{kCFRunLoopCommonModes, CFMachPort, CFRetained, CFRunLoop};
 use objc2_core_graphics::{
-    CGEvent, CGEventField, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement,
-    CGEventTapProxy, CGEventType,
+    CGEvent, CGEventField, CGEventFlags, CGEventTapLocation, CGEventTapOptions,
+    CGEventTapPlacement, CGEventTapProxy, CGEventType,
 };
 
-use super::focus::focus_window;
 use super::permission::input_permission_granted;
 use super::watcher::frontmost_pid;
 use crate::hooks;
-use crate::triggers::{MouseBtn, Trigger, WheelDir};
+use crate::triggers::{Modifiers, MouseBtn, Trigger, WheelDir};
 
 /// Mouse button numbers of Quartz: 2 middle, 3 and 4 the side buttons.
 const BUTTON_MIDDLE: i64 = 2;
@@ -131,16 +130,13 @@ unsafe extern "C-unwind" fn on_event(
             if !hooks::is_enabled() {
                 return pass;
             }
-            match hooks::focus_target(Trigger::Key(u32::from(code))) {
-                Some(target) => {
-                    if let Some(s) = swallowed {
-                        s.store(true, Ordering::Relaxed);
-                    }
-                    focus_window(target);
-                    return ptr::null_mut();
+            if hooks::handle(Trigger::Key(u32::from(code)), held_modifiers(event), false) {
+                if let Some(s) = swallowed {
+                    s.store(true, Ordering::Relaxed);
                 }
-                None => return pass,
+                return ptr::null_mut();
             }
+            return pass;
         }
         CGEventType::KeyUp => {
             let code = field(CGEventField::KeyboardEventKeycode) as usize;
@@ -171,11 +167,19 @@ unsafe extern "C-unwind" fn on_event(
     if own_front || !hooks::is_enabled() {
         return pass;
     }
-    match hooks::focus_target(trigger) {
-        Some(target) => {
-            focus_window(target);
-            ptr::null_mut()
-        }
-        None => pass,
+    if hooks::handle(trigger, held_modifiers(event), false) {
+        ptr::null_mut()
+    } else {
+        pass
+    }
+}
+
+fn held_modifiers(event: &CGEvent) -> Modifiers {
+    let flags = CGEvent::flags(Some(event));
+    Modifiers {
+        ctrl: flags.contains(CGEventFlags::MaskControl),
+        shift: flags.contains(CGEventFlags::MaskShift),
+        alt: flags.contains(CGEventFlags::MaskAlternate),
+        cmd: flags.contains(CGEventFlags::MaskCommand),
     }
 }

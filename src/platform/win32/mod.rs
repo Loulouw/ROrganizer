@@ -1,3 +1,4 @@
+mod close;
 mod enumerate;
 mod focus;
 mod hooks;
@@ -16,7 +17,9 @@ mod watcher;
 use windows::Win32::Foundation::HWND;
 
 use super::WindowId;
+use crate::triggers::Modifier;
 
+pub use close::close_window;
 pub use focus::{focus_window, foreground_window, is_own_window};
 pub use hooks::spawn_hooks;
 pub use keys::{key_from_event, key_label};
@@ -35,6 +38,10 @@ pub const HAS_OVERLAY: bool = true;
 pub const OVERLAY_IS_EGUI: bool = true;
 pub const WINDOW_ICON_PNG: &[u8] = crate::assets::ICON_PNG;
 pub const WINDOW_ICON_SIZE: u32 = 64;
+/// Alt and Windows are left out: the game would see the modifier pressed
+/// and released alone around the swallowed key, which opens the window
+/// menu (Alt) or the Start menu (Windows).
+pub const CLOSE_MODIFIERS: &[Modifier] = &[Modifier::Ctrl, Modifier::Shift];
 
 /// Reading other windows and installing LL hooks need no per-app grant.
 pub fn input_permission_granted() -> bool {

@@ -14,6 +14,7 @@ use crate::app::App;
 use crate::overlay::{Display, Layout, Visibility};
 use crate::platform;
 use crate::theme::{self, Theme};
+use crate::triggers::Modifier;
 
 const GITHUB_URL: &str = "https://github.com/Loulouw/ROrganizer";
 const ISSUES_URL: &str = "https://github.com/Loulouw/ROrganizer/issues";
@@ -23,10 +24,11 @@ const WEBSITE_URL: &str = "https://rorganizer.loulouw-labs.fr";
 const WEBSITE_LABEL: &str = "rorganizer.loulouw-labs.fr";
 const LICENSE_LABEL: &str = "MIT OR Apache-2.0";
 
-/// Card height, sized for the About tab (the taller one). The viewport is
-/// kept at least this tall + margin while the modal is open
-/// (`App::apply_dynamic_height`), so the close button is never clipped.
-pub const CARD_HEIGHT: f32 = 470.0;
+/// Card height, sized for the Options tab in French and Spanish (the
+/// tallest). The viewport is kept at least this tall + margin while the
+/// modal is open (`App::apply_dynamic_height`), so the close button is
+/// never clipped.
+pub const CARD_HEIGHT: f32 = 570.0;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
@@ -218,6 +220,8 @@ fn draw_options(ui: &mut egui::Ui, ctx: &egui::Context, theme: Theme, app: &mut 
         app.set_shortcuts_only_in_dofus(dofus_only);
     }
     ui.add_space(12.0);
+    draw_close_options(ui, theme, app);
+    ui.add_space(12.0);
     let mut to_taskbar = app.minimize_to_taskbar();
     let (to_taskbar_label, to_taskbar_hint) = if platform::TRAY_IS_MENU_BAR {
         (t!("settings.minimize_to_dock"), t!("settings.minimize_to_dock_hint"))
@@ -241,6 +245,39 @@ fn draw_options(ui: &mut egui::Ui, ctx: &egui::Context, theme: Theme, app: &mut 
     if platform::HAS_OVERLAY {
         ui.add_space(12.0);
         draw_overlay_options(ui, theme, app);
+    }
+}
+
+fn draw_close_options(ui: &mut egui::Ui, theme: Theme, app: &mut App) {
+    let mut on = app.close_shortcut();
+    if option_row(
+        ui,
+        theme,
+        &mut on,
+        &t!("settings.close_shortcut"),
+        &t!("settings.close_shortcut_hint"),
+    ) {
+        app.set_close_shortcut(on);
+    }
+    ui.add_space(4.0);
+    ui.add_enabled_ui(on, |ui| {
+        let modifier = choice_row(
+            ui,
+            theme,
+            &t!("settings.close_modifier"),
+            app.close_modifier(),
+            platform::CLOSE_MODIFIERS.iter().map(|&m| (m, modifier_label(m))),
+        );
+        app.set_close_modifier(modifier);
+    });
+}
+
+fn modifier_label(m: Modifier) -> std::borrow::Cow<'static, str> {
+    match m {
+        Modifier::Ctrl => t!("modifier.ctrl"),
+        Modifier::Shift => t!("modifier.shift"),
+        Modifier::Alt => t!("modifier.option"),
+        Modifier::Cmd => t!("modifier.cmd"),
     }
 }
 
@@ -289,12 +326,12 @@ fn draw_overlay_options(ui: &mut egui::Ui, theme: Theme, app: &mut App) {
 
 /// Label then radio buttons, indented under the checkbox above. Returns the
 /// value picked, `current` if none was clicked.
-fn choice_row<T: PartialEq + Copy, const N: usize>(
+fn choice_row<'a, T: PartialEq + Copy>(
     ui: &mut egui::Ui,
     theme: Theme,
     label: &str,
     current: T,
-    choices: [(T, std::borrow::Cow<'_, str>); N],
+    choices: impl IntoIterator<Item = (T, std::borrow::Cow<'a, str>)>,
 ) -> T {
     let mut value = current;
     let indent = ui.spacing().icon_width + ui.spacing().icon_spacing;

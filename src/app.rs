@@ -16,7 +16,7 @@ use crate::overlay::{self, Display, Layout};
 use crate::platform::{self, single_instance, MainWindow, WindowId};
 use crate::theme::{self, Theme};
 use crate::tray::{self, TrayController, TrayEvent};
-use crate::triggers::{BindingTarget, SlotKey, Trigger};
+use crate::triggers::{BindingTarget, Modifier, SlotKey, Trigger};
 use crate::ui;
 
 const SAVE_DEBOUNCE: Duration = Duration::from_millis(500);
@@ -165,6 +165,9 @@ pub struct App {
     show_settings: bool,
     settings_tab: ui::settings::Tab,
     shortcuts_only_in_dofus: bool,
+    close_shortcut: bool,
+    /// One of `platform::CLOSE_MODIFIERS`.
+    close_modifier: Modifier,
     minimize_to_taskbar: bool,
     always_on_top: bool,
     /// `platform::input_permission_granted`, read once per frame so the
@@ -250,6 +253,14 @@ impl App {
         let config_path = config::default_path();
         let stored = config_path.as_ref().and_then(|p| config::load(p));
         let shortcuts_only_in_dofus = stored.as_ref().is_some_and(|c| c.shortcuts_only_in_dofus);
+        let close_shortcut = stored.as_ref().is_some_and(|c| c.close_shortcut);
+        // A config copied from the other system may name a modifier this one
+        // doesn't offer.
+        let close_modifier = stored
+            .as_ref()
+            .map(|c| c.close_modifier)
+            .filter(|m| platform::CLOSE_MODIFIERS.contains(m))
+            .unwrap_or(platform::CLOSE_MODIFIERS[0]);
         let minimize_to_taskbar = stored.as_ref().is_some_and(|c| c.minimize_to_taskbar);
         let always_on_top = stored.as_ref().is_none_or(|c| c.always_on_top);
         let window_pos = stored.as_ref().and_then(|c| c.window_pos);
@@ -312,7 +323,10 @@ impl App {
         let (refresh_tx, refresh_rx) = channel();
         platform::spawn_watcher(windows.clone(), cc.egui_ctx.clone(), regex_src, refresh_rx);
 
-        let hooks = crate::hooks::install(shortcuts_only_in_dofus);
+        let hooks = crate::hooks::install(
+            shortcuts_only_in_dofus,
+            close_shortcut.then_some(close_modifier),
+        );
 
         Self {
             theme,
@@ -338,6 +352,8 @@ impl App {
             show_settings: false,
             settings_tab: ui::settings::Tab::Options,
             shortcuts_only_in_dofus,
+            close_shortcut,
+            close_modifier,
             minimize_to_taskbar,
             always_on_top,
             input_permission: platform::input_permission_granted(),
@@ -441,6 +457,34 @@ impl App {
             self.hooks.set_dofus_only(on);
             self.mark_dirty();
         }
+    }
+
+    pub fn close_shortcut(&self) -> bool {
+        self.close_shortcut
+    }
+
+    pub fn set_close_shortcut(&mut self, on: bool) {
+        if self.close_shortcut != on {
+            self.close_shortcut = on;
+            self.push_close_modifier();
+        }
+    }
+
+    pub fn close_modifier(&self) -> Modifier {
+        self.close_modifier
+    }
+
+    pub fn set_close_modifier(&mut self, modifier: Modifier) {
+        if self.close_modifier != modifier {
+            self.close_modifier = modifier;
+            self.push_close_modifier();
+        }
+    }
+
+    fn push_close_modifier(&mut self) {
+        self.hooks
+            .set_close_modifier(self.close_shortcut.then_some(self.close_modifier));
+        self.mark_dirty();
     }
 
     pub fn minimize_to_taskbar(&self) -> bool {
@@ -817,6 +861,9 @@ impl App {
                     Self::bring_back(ctx);
                 }
                 overlay::Event::Menu(overlay::MenuAction::Disable) => self.set_overlay_enabled(false),
+                overlay::Event::Menu(overlay::MenuAction::Close(window)) => {
+                    crate::close::request(window);
+                }
                 overlay::Event::Focused(slot) => self.set_cycle_current(slot),
             }
         }
@@ -1002,6 +1049,8 @@ impl App {
             theme: self.theme,
             title_regex: self.title_regex.clone(),
             shortcuts_only_in_dofus: self.shortcuts_only_in_dofus,
+            close_shortcut: self.close_shortcut,
+            close_modifier: self.close_modifier,
             minimize_to_taskbar: self.minimize_to_taskbar,
             always_on_top: self.always_on_top,
             window_pos: self.window_pos,

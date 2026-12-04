@@ -2,7 +2,7 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Mutex, OnceLock};
 
 use crate::platform::WindowId;
-use crate::triggers::Trigger;
+use crate::triggers::{Modifier, Trigger};
 
 /// What the hook should do when a Trigger matches.
 #[derive(Debug, Clone, Copy)]
@@ -10,6 +10,14 @@ pub enum BindingAction {
     Focus(WindowId),
     CycleNext,
     CyclePrev,
+}
+
+/// What a platform hook does once a trigger matched.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HookAction {
+    Focus(WindowId),
+    /// The account's shortcut came with the close modifier.
+    Close(WindowId),
 }
 
 pub struct HookState {
@@ -27,6 +35,9 @@ pub struct HookState {
     /// Bindings only fire while a Dofus window is in front; elsewhere the
     /// key or button goes through untouched.
     pub dofus_only: bool,
+    /// Held with an account's shortcut, closes its client instead. None:
+    /// the option is off.
+    pub close_modifier: Option<Modifier>,
 }
 
 pub static HOOK_STATE: OnceLock<Mutex<HookState>> = OnceLock::new();

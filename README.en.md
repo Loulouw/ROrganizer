@@ -60,8 +60,8 @@ changes everything.
 
 - The app **never connects to any server**.
 - The app **doesn't touch Dofus** at all: it doesn't read it, modify
-  it, or send anything to it. It just listens for your shortcuts and
-  brings the right window to the front.
+  it, or send anything to it. It just listens for your shortcuts,
+  brings the right window to the front and, if you ask, closes it.
 - **No keystrokes are logged**. Shortcuts are matched on the fly and
   immediately forgotten.
 - The only file the app writes is **its own settings** (your
@@ -90,6 +90,9 @@ changes everything.
   with each character's head, the current one highlighted. Click a head to
   switch; horizontal or vertical, class heads or initials, shown with
   Dofus or all the time, at the size and place you want
+- ✖️ **Close a client**: right-click its head in the overlay or, if you
+  turn it on in the settings, its shortcut with Ctrl (or another key).
+  Frozen client? Do it again within 5 s to force it closed
 - ⚙️ **Set up your way**: shortcuts in Dofus only, window always on top or
   not, position remembered from one launch to the next
 
@@ -150,7 +153,8 @@ your shortcuts.
 ROrganizer **does not interact with Dofus**. It doesn't read the
 game, doesn't modify it, doesn't send any command to it. It just
 brings a window to the front — exactly like `Alt+Tab` on Windows or
-`Cmd+Tab` on Mac. That said, using third-party tools is at your own
+`Cmd+Tab` on Mac — and closes it when you ask, like its close button.
+That said, using third-party tools is at your own
 risk regarding Ankama's terms of service.
 
 **Do shortcuts work while I'm in-game?**

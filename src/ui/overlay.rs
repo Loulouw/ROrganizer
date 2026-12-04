@@ -140,7 +140,7 @@ fn draw_bar(ui: &mut egui::Ui, shared: &Shared) {
     });
 
     if menu {
-        open_menu(&ctx, &mut st, window, theme, ppp);
+        open_menu(&ctx, &mut st, window, hit, theme, ppp);
     }
     paint_bar(ui, &st, &g, theme, hovered_slot, hover.is_some() || st.gesture.is_some());
     let hovered_slot = hovered_slot.filter(|_| st.menu.is_none());
@@ -397,7 +397,7 @@ fn menu_layout(
                     (MENU_HEADER, Some(f.layout_no_wrap(label.clone(), font, theme::text_tertiary(theme))))
                 }
                 MenuEntry::Item { label, .. } => {
-                    let color = if *action == Some(MenuAction::Disable) {
+                    let color = if action.is_some_and(MenuAction::is_destructive) {
                         theme::conflict_palette(theme).3
                     } else {
                         theme::text_primary(theme)
@@ -424,16 +424,18 @@ fn menu_layout(
 }
 
 /// At the cursor, flipped left or up where the screen ends. The menu takes
-/// the focus on its first frame (`draw_menu`).
+/// the focus on its first frame (`draw_menu`). `hit`: where on the bar it
+/// was opened.
 fn open_menu(
     ctx: &egui::Context,
     st: &mut State,
     bar: platform::OverlayWindow,
+    hit: Option<Hit>,
     theme: Theme,
     ppp: f32,
 ) {
     let Some(menu_window) = st.menu_window else { return };
-    let items = overlay::menu(st.layout, st.display, st.visibility);
+    let items = overlay::menu(st, hit);
     let (size, _) = menu_layout(ctx, &items, theme);
     let (w, h) = physical(size, ppp);
     let (cx, cy) = native::cursor_position();

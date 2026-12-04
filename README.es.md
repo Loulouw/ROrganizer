@@ -62,7 +62,8 @@ ventanas Dofus, eso lo cambia todo.
 
 - La app **nunca se conecta a ningún servidor**.
 - La app **no toca Dofus** : no lo lee, no lo modifica, no le envía
-  nada. Solo escucha tus atajos y trae la ventana correcta al frente.
+  nada. Solo escucha tus atajos, trae la ventana correcta al frente y,
+  si lo pides, la cierra.
 - **No se registra ninguna pulsación de tecla**. Los atajos se
   identifican al vuelo y se olvidan al instante.
 - El único archivo que la app escribe es **su propia configuración**
@@ -93,6 +94,9 @@ ventanas Dofus, eso lo cambia todo.
   en una cabeza y cambias; horizontal o vertical, cabeza de clase o
   iniciales, visible con Dofus o siempre, del tamaño y en el lugar que
   quieras
+- ✖️ **Cerrar un cliente**: clic derecho en su cabeza en el overlay o,
+  si lo activas en los ajustes, su atajo con Ctrl (u otra tecla).
+  ¿Cliente congelado? Repite en 5 s para forzar el cierre
 - ⚙️ **A tu manera**: atajos solo en Dofus, ventana siempre visible o no,
   posición recordada de un inicio a otro
 
@@ -153,7 +157,8 @@ un atajo.
 **¿Puedo ser baneado por usarla?**
 ROrganizer **no interactúa con Dofus**. No lo lee, no lo modifica, no
 le envía ningún comando. Solo trae una ventana al frente — exactamente
-lo mismo que hace `Alt+Tab` en Windows o `Cmd+Tab` en Mac. Dicho esto,
+lo mismo que hace `Alt+Tab` en Windows o `Cmd+Tab` en Mac — y la cierra
+cuando lo pides, como su botón de cerrar. Dicho esto,
 el uso de herramientas de terceros es bajo tu propia responsabilidad
 respecto a las condiciones de uso de Ankama.
 

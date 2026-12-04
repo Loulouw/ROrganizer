@@ -24,9 +24,16 @@
 //! - Focus: `focus_window(WindowId)`, `foreground_window() ->
 //!   Option<WindowId>`, `is_own_window(WindowId) -> bool` (a window of
 //!   ROrganizer itself: main window, overlay, menus).
+//! - Closing: `close_window(WindowId, bool)` asks a Dofus client to quit,
+//!   as its close button would, or kills it when the flag says force. It
+//!   returns at once (the input hooks call it) and does nothing to a
+//!   window `is_dofus_window` doesn't recognise.
 //! - Global input: `spawn_hooks()` starts the system-wide keyboard and
 //!   mouse listeners. They stay inert while `hooks::is_enabled()` is false,
-//!   and ask `hooks::focus_target(Trigger)` which window to bring forward.
+//!   and hand each trigger, with the modifiers held, to `hooks::handle`,
+//!   which says whether to swallow it. `CLOSE_MODIFIERS: &[Modifier]` are
+//!   the modifiers the listeners report that may close a client: never
+//!   empty, the first is the default (`Modifier::default()`).
 //! - Keys: `Trigger::Key` holds a platform-native key code.
 //!   `key_from_event(egui::Key, Option<egui::Key>) -> Option<u32>` converts
 //!   an egui key press into it, `key_label(u32) -> String` displays it.

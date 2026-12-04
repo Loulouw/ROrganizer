@@ -5,6 +5,7 @@ rust_i18n::i18n!("locales", fallback = "en");
 mod app;
 mod assets;
 mod class_icon;
+mod close;
 mod config;
 mod dofus;
 mod hooks;

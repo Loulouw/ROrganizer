@@ -554,7 +554,7 @@ pub fn pick(st: &mut State, action: MenuAction, previous: Option<WindowId>) -> O
         MenuAction::Layout(l) => st.layout = l,
         MenuAction::Display(d) => st.display = d,
         MenuAction::Visibility(v) => st.visibility = v,
-        MenuAction::OpenMain | MenuAction::Disable => {}
+        MenuAction::OpenMain | MenuAction::Disable | MenuAction::Close(_) => {}
     }
     st.events.push(Event::Menu(action));
     (action != MenuAction::OpenMain).then_some(previous).flatten()
@@ -636,19 +636,29 @@ pub enum MenuAction {
     Visibility(Visibility),
     OpenMain,
     Disable,
+    /// Closes that client (`crate::close`).
+    Close(WindowId),
 }
 
-pub fn menu(
-    layout: Layout,
-    display: Display,
-    visibility: Visibility,
-) -> Vec<(MenuEntry, Option<MenuAction>)> {
+impl MenuAction {
+    /// Drawn in the conflict red.
+    pub fn is_destructive(self) -> bool {
+        matches!(self, MenuAction::Disable | MenuAction::Close(_))
+    }
+}
+
+/// The right-click menu. `on` is the head under the pointer: its client
+/// can be closed from there, with the last item. Not the first: AppKit
+/// opens its menu with the first item under the pointer, where a slip
+/// between the right press and its release picks it.
+pub fn menu(st: &State, on: Option<Hit>) -> Vec<(MenuEntry, Option<MenuAction>)> {
     use MenuAction as A;
     let header = |label: std::borrow::Cow<'_, str>| (MenuEntry::Header(label.into_owned()), None);
     let item = |label: std::borrow::Cow<'_, str>, checked: bool, action: MenuAction| {
         (MenuEntry::Item { label: label.into_owned(), checked }, Some(action))
     };
-    vec![
+    let (layout, display, visibility) = (st.layout, st.display, st.visibility);
+    let mut items = vec![
         header(t!("overlay.layout")),
         item(t!("overlay.horizontal"), layout == Layout::Horizontal, A::Layout(Layout::Horizontal)),
         item(t!("overlay.vertical"), layout == Layout::Vertical, A::Layout(Layout::Vertical)),
@@ -667,7 +677,14 @@ pub fn menu(
         (MenuEntry::Separator, None),
         item(t!("overlay.open_main"), false, A::OpenMain),
         item(t!("overlay.disable"), false, A::Disable),
-    ]
+    ];
+    if let Some(Hit::Slot(i)) = on
+        && let Some(slot) = st.slots.get(i)
+    {
+        items.push((MenuEntry::Separator, None));
+        items.push(item(t!("overlay.close", name = slot.key), false, A::Close(slot.window)));
+    }
+    items
 }
 
 // ---------------------------------------------------------------------------
@@ -1045,5 +1062,18 @@ mod tests {
                 Event::Menu(MenuAction::OpenMain),
             ]
         );
+    }
+
+    #[test]
+    fn menu_offers_to_close_the_head_under_the_pointer() {
+        let st = state_with_slot();
+        let actions = |on| -> Vec<MenuAction> {
+            menu(&st, on).into_iter().filter_map(|(_, a)| a).collect()
+        };
+        let close = MenuAction::Close(WindowId::test(1));
+        assert_eq!(actions(Some(Hit::Slot(0))).last(), Some(&close));
+        for on in [None, Some(Hit::Grip), Some(Hit::Bar), Some(Hit::Slot(1))] {
+            assert!(!actions(on).contains(&close), "{on:?}");
+        }
     }
 }

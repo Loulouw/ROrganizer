@@ -63,8 +63,8 @@ tout.
 
 - L'app **ne se connecte à aucun serveur**, jamais.
 - L'app **ne touche pas à Dofus** : elle ne le lit pas, ne le modifie
-  pas, ne lui envoie rien. Elle se contente d'écouter tes raccourcis
-  et de mettre la bonne fenêtre devant.
+  pas, ne lui envoie rien. Elle se contente d'écouter tes raccourcis,
+  de mettre la bonne fenêtre devant et, si tu le demandes, de la fermer.
 - **Aucune frappe clavier n'est enregistrée**. Les raccourcis sont
   identifiés à la volée puis oubliés.
 - Le seul fichier que l'app écrit, c'est **sa propre configuration**
@@ -95,6 +95,9 @@ tout.
   Un clic sur une tête et tu y es ; horizontale ou verticale, tête de
   classe ou initiales, affichée avec Dofus ou en permanence, à la taille
   et à la place que tu veux
+- ✖️ **Fermer un client** : clic droit sur sa tête dans l'overlay, ou,
+  si tu l'actives dans les réglages, son raccourci avec Ctrl (au choix).
+  Un client figé ? Recommence dans les 5 s pour forcer sa fermeture
 - ⚙️ **Réglé à ta façon** : raccourcis seulement dans Dofus, fenêtre
   toujours au premier plan ou non, position retenue d'un lancement à l'autre
 
@@ -157,7 +160,8 @@ presses un de tes raccourcis.
 ROrganizer **n'interagit pas avec Dofus**. Il ne lit pas le jeu, ne
 le modifie pas, ne lui envoie aucune commande. Il se contente de
 faire passer une fenêtre devant — exactement comme `Alt+Tab` sous
-Windows ou `Cmd+Tab` sur Mac. Cela dit, l'utilisation d'outils tiers
+Windows ou `Cmd+Tab` sur Mac — et de la fermer quand tu le demandes,
+comme sa croix. Cela dit, l'utilisation d'outils tiers
 reste à tes risques au regard des conditions générales d'utilisation
 d'Ankama.
 

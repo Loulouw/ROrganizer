@@ -370,12 +370,14 @@ impl BarView {
         let this = self.retain();
         let iv = this.ivars();
         let mtm = this.mtm();
+        let at = this.location(event);
         let (items, previous, theme) = {
             let mut st = lock(&iv.shared);
             if st.window.is_none() {
                 return;
             }
-            let items = overlay::menu(st.layout, st.display, st.visibility);
+            let hit = st.geometry().hit(at);
+            let items = overlay::menu(&st, Some(hit));
             let previous = crate::platform::foreground_window();
             st.menu = Some(Menu {
                 items: items.clone(),
@@ -392,7 +394,6 @@ impl BarView {
         let menu = build_menu(mtm, &this, &items, theme);
         iv.picked.set(None);
         *iv.menu.borrow_mut() = Some(menu.clone());
-        let at = this.location(event);
         let at = NSPoint::new(f64::from(at.x), f64::from(at.y));
         menu.popUpMenuPositioningItem_atLocation_inView(None, at, Some(&this));
         *iv.menu.borrow_mut() = None;
@@ -584,7 +585,7 @@ fn build_menu(
                     item.setState(NSControlStateValueOn);
                 }
                 // In the conflict red, as the egui menu.
-                if *action == Some(MenuAction::Disable) {
+                if action.is_some_and(MenuAction::is_destructive) {
                     let font = NSFont::menuFontOfSize(0.0);
                     let red = theme::conflict_palette(theme).3;
                     item.setAttributedTitle(Some(&super::draw::attributed(label, &font, red)));

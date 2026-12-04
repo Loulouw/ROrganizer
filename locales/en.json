@@ -29,6 +29,9 @@
     "tab_about": "About",
     "dofus_only": "Shortcuts only in Dofus",
     "dofus_only_hint": "In other applications, the key or button works as usual.",
+    "close_shortcut": "Close a character with a shortcut",
+    "close_shortcut_hint": "Hold the chosen key with a character's shortcut to close its client. Do it again within 5 s to force a frozen client.",
+    "close_modifier": "Key",
     "minimize_to_taskbar": "Minimize to the taskbar",
     "minimize_to_taskbar_hint": "“–” and “Activate” minimize the window to the taskbar instead of the system tray.",
     "minimize_to_dock": "Minimize to the Dock",
@@ -51,7 +54,8 @@
     "with_dofus": "With Dofus",
     "always": "Always",
     "open_main": "Open ROrganizer",
-    "disable": "Disable overlay"
+    "disable": "Disable overlay",
+    "close": "Close %{name}"
   },
   "about": {
     "credit": "Built by Loulouw with the help of Claude",
@@ -81,6 +85,12 @@
     "section": "Cycle",
     "next": "Next",
     "prev": "Previous"
+  },
+  "modifier": {
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "option": "Option",
+    "cmd": "Cmd"
   },
   "permission": {
     "missing": "ROrganizer needs a macOS permission to detect Dofus windows and catch your shortcuts. Click “Open settings”, then enable ROrganizer in the list macOS opens.",

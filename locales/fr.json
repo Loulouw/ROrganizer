@@ -29,6 +29,9 @@
     "tab_about": "À propos",
     "dofus_only": "Raccourcis seulement dans Dofus",
     "dofus_only_hint": "Dans une autre application, la touche ou le bouton fonctionne normalement.",
+    "close_shortcut": "Fermer un personnage par raccourci",
+    "close_shortcut_hint": "Maintiens la touche choisie avec le raccourci d'un personnage pour fermer son client. Recommence dans les 5 s pour forcer un client bloqué.",
+    "close_modifier": "Touche",
     "minimize_to_taskbar": "Réduire dans la barre des tâches",
     "minimize_to_taskbar_hint": "« – » et « Activer » réduisent la fenêtre en bas de l'écran au lieu de la barre système.",
     "minimize_to_dock": "Réduire dans le Dock",
@@ -51,7 +54,8 @@
     "with_dofus": "Avec Dofus",
     "always": "Toujours",
     "open_main": "Ouvrir ROrganizer",
-    "disable": "Désactiver l'overlay"
+    "disable": "Désactiver l'overlay",
+    "close": "Fermer %{name}"
   },
   "about": {
     "credit": "Développé par Loulouw avec l'aide de Claude",
@@ -81,6 +85,12 @@
     "section": "Cycle",
     "next": "Suivant",
     "prev": "Précédent"
+  },
+  "modifier": {
+    "ctrl": "Ctrl",
+    "shift": "Maj",
+    "option": "Option",
+    "cmd": "Cmd"
   },
   "permission": {
     "missing": "ROrganizer a besoin d'une autorisation macOS pour détecter les fenêtres Dofus et capter tes raccourcis. Clique sur « Ouvrir les réglages », puis active ROrganizer dans la liste que macOS ouvre.",
