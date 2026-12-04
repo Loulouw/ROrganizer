@@ -222,8 +222,9 @@ pub fn draw_banner(ui: &mut egui::Ui, app: &mut App) {
         .stroke(Stroke::new(1.0, accent))
         .inner_margin(Margin::symmetric(10, 8))
         .show(ui, |ui| {
-            // -22 = -(2 * inner_margin) - (2 * stroke), as the other banners.
-            let row = vec2(ui.available_width() - 22.0, BANNER_BUTTON_HEIGHT);
+            // The frame already took its margins out of the width: the row
+            // fills what is left, as wide as the account rows.
+            let row = vec2(ui.available_width(), BANNER_BUTTON_HEIGHT);
             ui.allocate_ui_with_layout(row, egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 ui.label(
                     RichText::new(t!("update.available", version = version.to_string()))
