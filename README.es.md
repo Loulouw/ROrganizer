@@ -61,7 +61,7 @@ ventanas Dofus, eso lo cambia todo.
 > **Sin conexión por defecto · Sin recolección de datos · No toca el juego**
 
 - La app **nunca se conecta a ningún servidor**, salvo si aceptas la
-  búsqueda de actualizaciones: una sola petición a GitHub al iniciar,
+  búsqueda de actualizaciones: una sola petición a GitHub por inicio,
   no se envía nada sobre ti, no se descarga nada. Se cambia en
   Ajustes → Acerca de.
 - La app **no toca Dofus** : no lo lee, no lo modifica, no le envía

@@ -128,9 +128,10 @@ apparaissent, tu n'exécutes pas ROrganizer :
 - demander sur Mac une autre autorisation que l'**Accessibilité**
   (enregistrement de l'écran, accès complet au disque…) ;
 - établir une connexion réseau que tu n'as pas acceptée, ou vers autre
-  chose que `api.github.com` (la vérification des mises à jour, si tu
-  l'as acceptée, y fait une seule requête au démarrage ; les liens de la
-  fenêtre « À propos » ouvrent ton navigateur, sur ton clic) ;
+  chose que `api.github.com` ou le proxy de ton système (la vérification
+  des mises à jour, si tu l'as acceptée, y fait une seule requête par
+  lancement ; les liens de la fenêtre « À propos » ouvrent ton
+  navigateur, sur ton clic) ;
 - écrire ailleurs que dans `%APPDATA%\rorganizer\` (Windows) ou
   `~/Library/Application Support/rorganizer/` (Mac) ;
 - installer un service, une tâche planifiée, une clé de registre ou un
@@ -260,10 +261,11 @@ antivirus or adding a Windows Defender exclusion; requesting
 administrator elevation at startup; asking on a Mac for any permission
 other than **Accessibility** (screen recording, full disk access…);
 opening a network connection you did not accept, or to anything other
-than `api.github.com` (the update check, if you accepted it, makes a
-single request there at startup; the links in the About window open
-your browser, on your click); writing outside `%APPDATA%\rorganizer\`
-(Windows) or `~/Library/Application Support/rorganizer/` (Mac);
+than `api.github.com` or your system proxy (the update check, if you
+accepted it, makes a single request there per launch; the links in the
+About window open your browser, on your click); writing outside
+`%APPDATA%\rorganizer\` (Windows) or
+`~/Library/Application Support/rorganizer/` (Mac);
 installing a service, a scheduled task, a registry key or a login item.
 
 ## Reporting a fraudulent distribution

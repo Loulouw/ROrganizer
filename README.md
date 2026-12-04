@@ -62,8 +62,8 @@ tout.
 > **Hors-ligne par défaut · Aucune donnée collectée · Ne touche pas au jeu**
 
 - L'app **ne se connecte à aucun serveur**, sauf si tu acceptes la
-  vérification des mises à jour : une seule requête à GitHub au
-  démarrage, rien sur toi n'est envoyé, rien n'est téléchargé.
+  vérification des mises à jour : une seule requête à GitHub par
+  lancement, rien sur toi n'est envoyé, rien n'est téléchargé.
   Modifiable dans Réglages → À propos.
 - L'app **ne touche pas à Dofus** : elle ne le lit pas, ne le modifie
   pas, ne lui envoie aucune commande de jeu. Elle se contente d'écouter

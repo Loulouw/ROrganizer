@@ -59,7 +59,7 @@ changes everything.
 > **Offline by default · No data collected · Never touches the game**
 
 - The app **never connects to any server**, unless you accept the
-  update check: a single request to GitHub at startup, nothing about
+  update check: a single request to GitHub per launch, nothing about
   you is sent, nothing is downloaded. Change it in Settings → About.
 - The app **doesn't touch Dofus** at all: it doesn't read it, modify
   it, or send any game command to it. It just listens for your
