@@ -63,7 +63,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 MACOS_SIGN_IDENTITY=<sha1> MACOS_KEYCHAIN=<keychain> scripts/package-macos.sh
 ```
 
-Effective MSRV is 1.95, imposed by egui 0.37, and nothing pins it: an older
+Effective MSRV is 1.95, imposed by egui 0.38, and nothing pins it: an older
 toolchain fails inside a dependency, not in this code. No
 `rust-toolchain.toml` on purpose — it would force a rustc version on every
 contributor for a benefit limited to release verification.

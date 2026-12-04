@@ -1,5 +1,5 @@
 use std::sync::mpsc::Sender;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 use eframe::egui;
 use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
@@ -99,7 +99,7 @@ pub fn install(
 
     let ctx_menu = ctx.clone();
     let tx_menu = tx.clone();
-    MenuEvent::set_event_handler(Some(move |ev: MenuEvent| {
+    MenuEvent::set_event_handler(Some(Arc::new(move |ev: MenuEvent| {
         if ev.id == show_id {
             main_window_restored();
             show_main_window();
@@ -119,7 +119,7 @@ pub fn install(
             close_main_window();
             ctx_menu.request_repaint();
         }
-    }));
+    })));
 
     let ctx_tray = ctx;
     let tx_tray = tx;
