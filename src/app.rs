@@ -1135,8 +1135,13 @@ impl App {
 }
 
 impl eframe::App for App {
-    /// Also runs while the main window is hidden, when `ui` doesn't.
+    /// Also runs while the main window is hidden, when `ui` doesn't: a
+    /// client started meanwhile must still join the cycle, its shortcut and
+    /// the tray status.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.ensure_cycle_order_covers_snapshot();
+        self.sync_state_to_hooks(false);
+        self.update_tray_status(false);
         self.update_overlay(ctx);
         self.flush_if_due(ctx);
     }
@@ -1183,9 +1188,6 @@ impl eframe::App for App {
         let input_permission = platform::input_permission_granted();
         self.restore_level_after_prompt(ctx, input_permission);
         self.input_permission = input_permission;
-        self.ensure_cycle_order_covers_snapshot();
-        self.sync_state_to_hooks(false);
-        self.update_tray_status(false);
         self.apply_dynamic_height(ctx);
         self.track_window_pos();
 

@@ -132,8 +132,10 @@ By hand, on the lockfile diff:
 With `Visible(false)`, `request_repaint()` does not wake `App::ui`, and
 channels drained in `App::ui` are never drained. It does run `App::logic`
 (egui 0.37), at most one pass per 100 ms, and viewport commands sent from
-there are processed: the overlay and the debounced config save live in
-`logic` for that reason. `App::ui` also runs, unpainted, while a child
+there are processed: the overlay, the debounced config save and the sync
+of the cycle and shortcuts with the detected clients live in `logic` for
+that reason (a client started while ROrganizer is hidden must still be
+reachable). `App::ui` also runs, unpainted, while a child
 viewport (the overlay) is visible. Tray handlers (run on the main thread)
 still act through the backend on the registered main window
 (`platform/*/main_window.rs`). Windows:
