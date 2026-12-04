@@ -99,7 +99,7 @@
   },
   "update": {
     "prompt_title": "Check for updates?",
-    "prompt_body": "ROrganizer can look for a new version each time it starts. It then contacts GitHub, and nothing else: nothing about you or your accounts is sent, and nothing is downloaded.\n\nYou can change your mind at any time in the settings, “About” tab.",
+    "prompt_body": "At startup, ROrganizer will ask GitHub whether a new version is out. Nothing about you is sent.\n\nChange it in the settings, About tab.",
     "prompt_no": "No thanks",
     "prompt_yes": "Yes, check",
     "available": "Version %{version} available",

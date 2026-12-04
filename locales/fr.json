@@ -99,7 +99,7 @@
   },
   "update": {
     "prompt_title": "Vérifier les mises à jour ?",
-    "prompt_body": "ROrganizer peut regarder à chaque démarrage si une nouvelle version est sortie. Il contacte alors GitHub, et rien d'autre : aucune information sur toi ni sur tes comptes n'est envoyée, et rien n'est téléchargé.\n\nTu peux changer d'avis à tout moment dans les réglages, onglet « À propos ».",
+    "prompt_body": "Au démarrage, ROrganizer demandera à GitHub si une nouvelle version existe. Rien sur toi n'est envoyé.\n\nModifiable dans les réglages, onglet À propos.",
     "prompt_no": "Non merci",
     "prompt_yes": "Oui, vérifier",
     "available": "Version %{version} disponible",
