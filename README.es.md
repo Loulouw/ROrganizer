@@ -119,9 +119,11 @@ Apple Silicon o Intel).
    **«Abrir igualmente»**. Hay que repetirlo con cada nueva versión
    descargada.
 2. ROrganizer muestra un aviso que pide el permiso de
-   **Accesibilidad**: sin él, no ve las ventanas de Dofus ni capta tus
-   atajos. Haz clic en **«Abrir ajustes»** y activa ROrganizer en la
-   lista. El permiso se conserva de una versión a otra.
+   **Accesibilidad** (en macOS 27.2, la lista se llama **Control de
+   dispositivos y acceso a datos**): sin él, no ve las ventanas de Dofus
+   ni capta tus atajos. Haz clic en **«Abrir ajustes»** y activa
+   ROrganizer en la lista que abre macOS. El permiso se conserva de una
+   versión a otra.
 
 > 💡 **¿Prefieres compilar desde el código fuente?**
 > Con el toolchain Rust `stable-x86_64-pc-windows-msvc` (vía [rustup](https://rustup.rs)):
@@ -131,7 +133,8 @@ Apple Silicon o Intel).
 > ```
 > En Mac, con el toolchain `stable` y Xcode: `cargo build --release`,
 > luego `./target/release/rorganizer` desde un terminal autorizado en
-> **Accesibilidad**.
+> **Accesibilidad** (**Control de dispositivos y acceso a datos** en
+> macOS 27.2).
 
 ## FAQ
 
@@ -180,9 +183,10 @@ suscripción de desarrollador de pago. En el primer arranque de cada
 versión descargada, abre **Ajustes del Sistema → Privacidad y
 seguridad**, baja hasta el mensaje sobre ROrganizer y haz clic en
 **«Abrir igualmente»**. Después, ROrganizer pide el permiso de
-**Accesibilidad**: es lo que le permite ver las ventanas de Dofus,
-escuchar tus atajos y traer la ventana correcta al frente. Lo concedes
-una vez y sigue siendo válido para las versiones siguientes.
+**Accesibilidad** (en macOS 27.2: **Control de dispositivos y acceso a
+datos**): es lo que le permite ver las ventanas de Dofus, escuchar tus
+atajos y traer la ventana correcta al frente. Lo concedes una vez y
+sigue siendo válido para las versiones siguientes.
 
 **Mi antivirus detecta un «troyano», ¿la app es peligrosa?**
 No, es un **falso positivo**. Para activar tus atajos incluso cuando

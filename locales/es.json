@@ -83,7 +83,7 @@
     "prev": "Anterior"
   },
   "permission": {
-    "missing": "ROrganizer necesita el permiso de Accesibilidad para detectar las ventanas de Dofus y captar tus atajos.",
+    "missing": "ROrganizer necesita un permiso de macOS para detectar las ventanas de Dofus y captar tus atajos. Haz clic en «Abrir ajustes» y activa ROrganizer en la lista que abre macOS.",
     "open_settings": "Abrir ajustes"
   }
 }

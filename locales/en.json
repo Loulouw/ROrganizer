@@ -83,7 +83,7 @@
     "prev": "Previous"
   },
   "permission": {
-    "missing": "ROrganizer needs the Accessibility permission to detect Dofus windows and catch your shortcuts.",
+    "missing": "ROrganizer needs a macOS permission to detect Dofus windows and catch your shortcuts. Click “Open settings”, then enable ROrganizer in the list macOS opens.",
     "open_settings": "Open settings"
   }
 }

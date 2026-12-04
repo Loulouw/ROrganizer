@@ -83,7 +83,7 @@
     "prev": "Précédent"
   },
   "permission": {
-    "missing": "ROrganizer a besoin de l'autorisation Accessibilité pour détecter les fenêtres Dofus et capter tes raccourcis.",
+    "missing": "ROrganizer a besoin d'une autorisation macOS pour détecter les fenêtres Dofus et capter tes raccourcis. Clique sur « Ouvrir les réglages », puis active ROrganizer dans la liste que macOS ouvre.",
     "open_settings": "Ouvrir les réglages"
   }
 }

@@ -121,10 +121,11 @@ Silicon comme Intel).
    **« Ouvrir quand même »**. À refaire à chaque nouvelle version
    téléchargée.
 2. ROrganizer affiche un bandeau qui demande l'autorisation
-   **Accessibilité** : sans elle, il ne voit pas les fenêtres Dofus et ne
-   capte pas tes raccourcis. Clique sur **« Ouvrir les réglages »** puis
-   active ROrganizer dans la liste. Elle est conservée d'une version à
-   l'autre.
+   **Accessibilité** (sur macOS 27.2, la liste s'appelle **Contrôle de
+   l’appareil et accès aux données**) : sans elle, il ne voit pas les
+   fenêtres Dofus et ne capte pas tes raccourcis. Clique sur **« Ouvrir
+   les réglages »** puis active ROrganizer dans la liste que macOS ouvre.
+   Elle est conservée d'une version à l'autre.
 
 > 💡 **Tu préfères compiler depuis les sources ?**
 > Avec le toolchain Rust `stable-x86_64-pc-windows-msvc` (via [rustup](https://rustup.rs)) :
@@ -134,7 +135,8 @@ Silicon comme Intel).
 > ```
 > Sur Mac, avec le toolchain `stable` et Xcode : `cargo build --release`,
 > puis `./target/release/rorganizer` depuis un terminal autorisé dans
-> **Accessibilité**.
+> **Accessibilité** (**Contrôle de l’appareil et accès aux données** sur
+> macOS 27.2).
 
 ## FAQ
 
@@ -183,7 +185,8 @@ Oui. ROrganizer n'est pas signé par Apple, ce qui demande un abonnement
 développeur payant. Au premier lancement de chaque version
 téléchargée, ouvre **Réglages Système → Confidentialité et sécurité**,
 descends jusqu'au message sur ROrganizer et clique sur **« Ouvrir quand
-même »**. ROrganizer demande ensuite l'autorisation **Accessibilité** :
+même »**. ROrganizer demande ensuite l'autorisation **Accessibilité**
+(sur macOS 27.2 : **Contrôle de l’appareil et accès aux données**) :
 c'est elle qui lui permet de voir les fenêtres Dofus, d'écouter tes
 raccourcis et de mettre la bonne fenêtre devant. Tu l'accordes une
 fois, elle reste valable pour les versions suivantes.

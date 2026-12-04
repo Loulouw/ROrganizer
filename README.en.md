@@ -116,9 +116,11 @@ Silicon and Intel Macs).
    **"Open Anyway"**. You'll need to do this again for each new
    version you download.
 2. ROrganizer shows a banner asking for the **Accessibility**
-   permission: without it, it can't see the Dofus windows or catch
+   permission (on macOS 27.2, the list is called **Device Control and
+   Data Access**): without it, it can't see the Dofus windows or catch
    your shortcuts. Click **"Open settings"**, then enable ROrganizer in
-   the list. The permission is kept from one version to the next.
+   the list macOS opens. The permission is kept from one version to the
+   next.
 
 > 💡 **Prefer to build from source?**
 > With the `stable-x86_64-pc-windows-msvc` Rust toolchain (via [rustup](https://rustup.rs)):
@@ -128,7 +130,7 @@ Silicon and Intel Macs).
 > ```
 > On Mac, with the `stable` toolchain and Xcode: `cargo build --release`,
 > then `./target/release/rorganizer` from a terminal allowed in
-> **Accessibility**.
+> **Accessibility** (**Device Control and Data Access** on macOS 27.2).
 
 ## FAQ
 
@@ -173,9 +175,10 @@ Yes. ROrganizer isn't signed by Apple, which requires a paid developer
 subscription. On the first launch of each version you download, open
 **System Settings → Privacy & Security**, scroll down to the message
 about ROrganizer and click **"Open Anyway"**. ROrganizer then asks for
-the **Accessibility** permission: that's what lets it see the Dofus
-windows, listen to your shortcuts and bring the right window to the
-front. You grant it once, and it stays valid for later versions.
+the **Accessibility** permission (on macOS 27.2: **Device Control and
+Data Access**): that's what lets it see the Dofus windows, listen to
+your shortcuts and bring the right window to the front. You grant it
+once, and it stays valid for later versions.
 
 **My antivirus flags a "trojan", is the app dangerous?**
 No, it's a **false positive**. To fire your shortcuts even while Dofus
