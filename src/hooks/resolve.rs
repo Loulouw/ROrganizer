@@ -74,7 +74,7 @@ mod tests {
     use super::*;
     use crate::triggers::{Modifier, MouseBtn, WheelDir};
 
-    const NONE: Modifiers = Modifiers { ctrl: false, shift: false, alt: false, cmd: false };
+    const NONE: Modifiers = Modifiers { ctrl: false, shift: false, cmd: false };
     const CTRL: Modifiers = Modifiers { ctrl: true, ..NONE };
 
     fn w(n: i16) -> WindowId {

@@ -179,7 +179,6 @@ fn held_modifiers(event: &CGEvent) -> Modifiers {
     Modifiers {
         ctrl: flags.contains(CGEventFlags::MaskControl),
         shift: flags.contains(CGEventFlags::MaskShift),
-        alt: flags.contains(CGEventFlags::MaskAlternate),
         cmd: flags.contains(CGEventFlags::MaskCommand),
     }
 }

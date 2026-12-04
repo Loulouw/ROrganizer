@@ -44,8 +44,6 @@ pub enum Modifier {
     #[default]
     Ctrl,
     Shift,
-    /// Option on macOS.
-    Alt,
     /// Command, macOS only.
     Cmd,
 }
@@ -55,7 +53,6 @@ pub enum Modifier {
 pub struct Modifiers {
     pub ctrl: bool,
     pub shift: bool,
-    pub alt: bool,
     pub cmd: bool,
 }
 
@@ -64,7 +61,6 @@ impl Modifiers {
         match m {
             Modifier::Ctrl => self.ctrl,
             Modifier::Shift => self.shift,
-            Modifier::Alt => self.alt,
             Modifier::Cmd => self.cmd,
         }
     }

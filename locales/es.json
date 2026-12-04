@@ -89,7 +89,6 @@
   "modifier": {
     "ctrl": "Ctrl",
     "shift": "Mayús",
-    "option": "Opción",
     "cmd": "Cmd"
   },
   "permission": {

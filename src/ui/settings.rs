@@ -276,7 +276,6 @@ fn modifier_label(m: Modifier) -> std::borrow::Cow<'static, str> {
     match m {
         Modifier::Ctrl => t!("modifier.ctrl"),
         Modifier::Shift => t!("modifier.shift"),
-        Modifier::Alt => t!("modifier.option"),
         Modifier::Cmd => t!("modifier.cmd"),
     }
 }

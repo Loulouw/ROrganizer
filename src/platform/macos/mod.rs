@@ -38,10 +38,10 @@ pub const TRAY_IS_MENU_BAR: bool = true;
 pub const HAS_OVERLAY: bool = true;
 /// The overlay is native panels (`overlay`): egui windows activate the app.
 pub const OVERLAY_IS_EGUI: bool = false;
-/// A modifier pressed and released alone around the swallowed key opens
-/// nothing here, unlike Alt and Windows on Windows. Shift is left out: a
-/// fourth choice doesn't fit the settings row.
-pub const CLOSE_MODIFIERS: &[Modifier] = &[Modifier::Ctrl, Modifier::Alt, Modifier::Cmd];
+/// Option is left out, as AltGr is on Windows: with it, the top-row keys
+/// type characters (`[`, `{` on a French keyboard), and typing one on a
+/// bound key would close a client.
+pub const CLOSE_MODIFIERS: &[Modifier] = &[Modifier::Ctrl, Modifier::Cmd];
 
 /// eframe hands the window icon to the Dock while the app runs
 /// (`setApplicationIconImage`), over the bundle's: it must be the
