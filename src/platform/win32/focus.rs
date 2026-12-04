@@ -1,3 +1,4 @@
+use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentProcessId, GetCurrentThreadId};
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -7,10 +8,24 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 use crate::platform::WindowId;
 
-/// The window currently in front, if any.
+#[link(name = "user32", kind = "raw-dylib")]
+unsafe extern "system" {
+    /// Undocumented, exported by user32 since Vista: the window a ghost
+    /// stands in for, null for any other window.
+    fn HungWindowFromGhostWindow(hwnd: HWND) -> HWND;
+}
+
+/// The window currently in front, if any. A window that stopped answering
+/// is replaced on screen by a ghost window of DWM's, which takes the
+/// foreground: the client behind it is reported instead, so that a frozen
+/// Dofus still counts as Dofus in front.
 pub fn foreground_window() -> Option<WindowId> {
     let hwnd = unsafe { GetForegroundWindow() };
-    (!hwnd.0.is_null()).then_some(WindowId::from_hwnd(hwnd))
+    if hwnd.0.is_null() {
+        return None;
+    }
+    let hung = unsafe { HungWindowFromGhostWindow(hwnd) };
+    Some(WindowId::from_hwnd(if hung.0.is_null() { hwnd } else { hung }))
 }
 
 /// Whether `id` belongs to ROrganizer itself.

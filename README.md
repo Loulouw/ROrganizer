@@ -63,8 +63,9 @@ tout.
 
 - L'app **ne se connecte à aucun serveur**, jamais.
 - L'app **ne touche pas à Dofus** : elle ne le lit pas, ne le modifie
-  pas, ne lui envoie rien. Elle se contente d'écouter tes raccourcis,
-  de mettre la bonne fenêtre devant et, si tu le demandes, de la fermer.
+  pas, ne lui envoie aucune commande de jeu. Elle se contente d'écouter
+  tes raccourcis, de mettre la bonne fenêtre devant et, si tu le
+  demandes, de la fermer.
 - **Aucune frappe clavier n'est enregistrée**. Les raccourcis sont
   identifiés à la volée puis oubliés.
 - Le seul fichier que l'app écrit, c'est **sa propre configuration**
@@ -158,12 +159,12 @@ presses un de tes raccourcis.
 
 **Est-ce que je risque de me faire bannir ?**
 ROrganizer **n'interagit pas avec Dofus**. Il ne lit pas le jeu, ne
-le modifie pas, ne lui envoie aucune commande. Il se contente de
-faire passer une fenêtre devant — exactement comme `Alt+Tab` sous
+le modifie pas, ne lui envoie aucune commande de jeu. Il se contente
+de faire passer une fenêtre devant — exactement comme `Alt+Tab` sous
 Windows ou `Cmd+Tab` sur Mac — et de la fermer quand tu le demandes,
-comme sa croix. Cela dit, l'utilisation d'outils tiers
-reste à tes risques au regard des conditions générales d'utilisation
-d'Ankama.
+comme `Alt+F4` ou `Cmd+Q`, en forçant si le client est figé. Cela dit,
+l'utilisation d'outils tiers reste à tes risques au regard des
+conditions générales d'utilisation d'Ankama.
 
 **Mes raccourcis marchent-ils pendant que je suis en jeu ?**
 Oui. Les raccourcis sont écoutés **au niveau global du système**,

@@ -60,8 +60,9 @@ changes everything.
 
 - The app **never connects to any server**.
 - The app **doesn't touch Dofus** at all: it doesn't read it, modify
-  it, or send anything to it. It just listens for your shortcuts,
-  brings the right window to the front and, if you ask, closes it.
+  it, or send any game command to it. It just listens for your
+  shortcuts, brings the right window to the front and, if you ask,
+  closes it.
 - **No keystrokes are logged**. Shortcuts are matched on the fly and
   immediately forgotten.
 - The only file the app writes is **its own settings** (your
@@ -151,11 +152,12 @@ your shortcuts.
 
 **Could I get banned for using this?**
 ROrganizer **does not interact with Dofus**. It doesn't read the
-game, doesn't modify it, doesn't send any command to it. It just
+game, doesn't modify it, doesn't send any game command to it. It just
 brings a window to the front — exactly like `Alt+Tab` on Windows or
-`Cmd+Tab` on Mac — and closes it when you ask, like its close button.
-That said, using third-party tools is at your own
-risk regarding Ankama's terms of service.
+`Cmd+Tab` on Mac — and closes it when you ask, like `Alt+F4` or
+`Cmd+Q`, forcing it if the client is frozen. That said, using
+third-party tools is at your own risk regarding Ankama's terms of
+service.
 
 **Do shortcuts work while I'm in-game?**
 Yes. Shortcuts are listened to **at the system level**, so

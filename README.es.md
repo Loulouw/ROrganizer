@@ -62,8 +62,8 @@ ventanas Dofus, eso lo cambia todo.
 
 - La app **nunca se conecta a ningún servidor**.
 - La app **no toca Dofus** : no lo lee, no lo modifica, no le envía
-  nada. Solo escucha tus atajos, trae la ventana correcta al frente y,
-  si lo pides, la cierra.
+  ningún comando de juego. Solo escucha tus atajos, trae la ventana
+  correcta al frente y, si lo pides, la cierra.
 - **No se registra ninguna pulsación de tecla**. Los atajos se
   identifican al vuelo y se olvidan al instante.
 - El único archivo que la app escribe es **su propia configuración**
@@ -96,7 +96,7 @@ ventanas Dofus, eso lo cambia todo.
   quieras
 - ✖️ **Cerrar un cliente**: clic derecho en su cabeza en el overlay o,
   si lo activas en los ajustes, su atajo con Ctrl (u otra tecla).
-  ¿Cliente congelado? Repite en 5 s para forzar el cierre
+  ¿Cliente congelado? Repite antes de 5 s para forzar el cierre
 - ⚙️ **A tu manera**: atajos solo en Dofus, ventana siempre visible o no,
   posición recordada de un inicio a otro
 
@@ -156,11 +156,12 @@ un atajo.
 
 **¿Puedo ser baneado por usarla?**
 ROrganizer **no interactúa con Dofus**. No lo lee, no lo modifica, no
-le envía ningún comando. Solo trae una ventana al frente — exactamente
-lo mismo que hace `Alt+Tab` en Windows o `Cmd+Tab` en Mac — y la cierra
-cuando lo pides, como su botón de cerrar. Dicho esto,
-el uso de herramientas de terceros es bajo tu propia responsabilidad
-respecto a las condiciones de uso de Ankama.
+le envía ningún comando de juego. Solo trae una ventana al frente —
+exactamente lo mismo que hace `Alt+Tab` en Windows o `Cmd+Tab` en Mac
+— y la cierra cuando lo pides, como `Alt+F4` o `Cmd+Q`, forzando el
+cierre si el cliente está congelado. Dicho esto, el uso de
+herramientas de terceros es bajo tu propia responsabilidad respecto a
+las condiciones de uso de Ankama.
 
 **¿Funcionan los atajos cuando estoy en el juego?**
 Sí. Los atajos se escuchan **a nivel global del sistema**, así que

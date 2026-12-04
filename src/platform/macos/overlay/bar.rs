@@ -403,6 +403,12 @@ impl BarView {
             let mut st = lock(&iv.shared);
             st.menu = None;
             match picked {
+                // Not to the client on its way out: focusing it would keep it
+                // reported in front (`focus::foreground_window`) for a while
+                // after it is gone.
+                Some(action @ MenuAction::Close(closed)) => {
+                    overlay::pick(&mut st, action, previous).filter(|&w| w != closed)
+                }
                 Some(action) => overlay::pick(&mut st, action, previous),
                 // Dismissed: only undo an activation the menu caused.
                 None => previous.filter(|_| {

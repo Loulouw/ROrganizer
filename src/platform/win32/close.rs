@@ -9,7 +9,8 @@ use crate::platform::WindowId;
 
 /// `WM_CLOSE`, as the window's close button sends it, or the end of its
 /// process when forced. A window that hasn't read its messages for 5 s
-/// (`IsHungAppWindow`) is killed at once: it would never read that one.
+/// (`IsHungAppWindow`) is killed at once: whether it would ever read that
+/// one is anyone's guess, and the user is waiting.
 pub fn close_window(id: WindowId, force: bool) {
     if !is_dofus_window(id) {
         return;
