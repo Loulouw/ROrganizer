@@ -12,6 +12,7 @@ pub const FLAG_ES_SVG: &[u8] = include_bytes!("../resources/flags/es.svg");
 /// accent). The key is the `class_filename()` output and is reused as
 /// the egui texture cache key. Order is alphabetical for diff stability.
 pub const CLASS_PNGS: &[(&str, &[u8])] = &[
+    ("bellaphone", include_bytes!("../resources/classes/bellaphone.png")),
     ("cra", include_bytes!("../resources/classes/cra.png")),
     ("ecaflip", include_bytes!("../resources/classes/ecaflip.png")),
     ("eliotrope", include_bytes!("../resources/classes/eliotrope.png")),

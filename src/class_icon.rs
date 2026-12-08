@@ -1,5 +1,5 @@
 //! Map a Dofus class string (extracted from the window title via the
-//! configured regex) to one of the 19 PNG filenames embedded in
+//! configured regex) to one of the 20 PNG filenames embedded in
 //! `resources/classes/`. Covers the FR / EN / ES names returned by the
 //! official Ankama encyclopedia, since the title language follows the
 //! Dofus client locale, not the OS or ROrganizer UI language.
@@ -25,6 +25,7 @@ pub fn class_filename(raw: &str) -> Option<&'static str> {
         "huppermage" | "hipermagos" => Some("huppermage"),
         "ouginak" | "uginak" => Some("ouginak"),
         "forgelance" | "forjalanza" => Some("forgelance"),
+        "bellaphone" | "beliade" => Some("bellaphone"),
         _ => None,
     }
 }
@@ -83,6 +84,7 @@ mod tests {
         assert_eq!(class_filename("Uginak"), Some("ouginak"));
         assert_eq!(class_filename("Zurcarak"), Some("ecaflip"));
         assert_eq!(class_filename("Ocra"), Some("cra"));
+        assert_eq!(class_filename("Belíade"), Some("bellaphone"));
     }
 
     #[test]
